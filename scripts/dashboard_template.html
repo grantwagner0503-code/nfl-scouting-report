@@ -84,8 +84,8 @@
   ul.take.sw li.weak { border-left-color: #b3342b; }
   ul.take.sw li.strong { border-left-color: #1a7f4b; }
   .scroll { overflow-x: auto; }
-  #posTable td, #posTable th { white-space: nowrap; }
-  #posTable tr.small td { color: #9aa5b1; }
+  table.pos-table td, table.pos-table th { white-space: nowrap; }
+  table.pos-table tr.small td { color: #9aa5b1; }
   @media (max-width: 900px) { .grid2, ul.take, .tiles, .tiles.two { grid-template-columns: 1fr; }
                               .pbars { grid-template-columns: minmax(0, 1.3fr) minmax(50px, 1fr) auto auto; gap: 8px 10px; }
                               .pbars .lg, .pbars .long { display: none; } }
@@ -172,7 +172,7 @@
     <div class="pbars" id="posBars"></div>
     <ul class="take sw" id="posSW"></ul>
     <h3 class="pos-h">Players</h3>
-    <div class="scroll"><table id="posTable"></table></div>
+    <div class="scroll"><table id="posTable" class="pos-table"></table></div>
     <p class="caption" id="posCap"></p>
   </section>
 </div><!-- /tab-off -->
@@ -235,6 +235,18 @@
     <table id="effTableD"></table>
     <div class="tiles two" id="tilesD" style="margin-top:16px"></div>
     <p class="caption">EPA allowed is points the offense gained per play against this defense; success rate allowed is the share of opponent plays with positive EPA.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">8</span>Position breakdown</h2>
+    <p class="sub">Each defensive position group against the same group on the other 31 teams, then every defender against his position league-wide. EDGE = defensive ends plus outside linebackers who rush the passer more than they cover.</p>
+    <div class="pos-btns" id="posBtnsD" role="tablist"></div>
+    <h3 class="pos-h" id="posHeadD"></h3>
+    <div class="pbars" id="posBarsD"></div>
+    <ul class="take sw" id="posSWD"></ul>
+    <h3 class="pos-h">Players</h3>
+    <div class="scroll"><table id="posTableD" class="pos-table"></table></div>
+    <p class="caption" id="posCapD"></p>
   </section>
 </div><!-- /tab-def -->
 </main>
@@ -494,40 +506,57 @@ function renderEffD() {
     tile("Takeaways per play (INT + fumbles)", pct(T.overall.takeaway_rate, 1), pct(L.overall.takeaway_rate, 1), T.overall.takeaway_rank);
 }
 
-// ---------- position breakdown (sql/13 players, sql/14 position groups) ----------
-const POS = ["QB", "RB", "WR", "TE"];
-const POS_NAME = {QB: "quarterbacks", RB: "running backs", WR: "wide receivers", TE: "tight ends"};
+// ---------- position breakdown: Offense (sql/13, 14) and Defense (sql/15, 16) ----------
+// One set of code serves both tabs; POS_SIDES says which data, buttons and page elements each tab uses.
+const POS_SIDES = {
+  off: {players: "posP",  groups: "posG",  list: ["QB", "RB", "WR", "TE"],        ids: "",  current: "QB"},
+  def: {players: "posPD", groups: "posGD", list: ["DL", "EDGE", "LB", "CB", "S"], ids: "D", current: "DL"},
+};
+const POS_NAME = {QB: "quarterbacks", RB: "running backs", WR: "wide receivers", TE: "tight ends",
+  DL: "interior linemen", EDGE: "edge rushers", LB: "linebackers", CB: "cornerbacks", S: "safeties"};
 // Stats shown for each position, in display order (same names as the SQL "metric" column)
+const PASS_RUSH = ["pressures_p100", "sacks_p100", "qb_hits_p100", "tfl_p100", "missed_tackle_pct"];
+const COVERAGE = ["completion_pct_allowed", "yards_per_target_allowed", "passer_rating_allowed", "pd_per_target", "missed_tackle_pct", "targets_p100"];
 const POS_METRICS = {
   QB: ["epa_per_play", "success_rate", "cpoe", "sack_rate", "int_rate", "adot"],
   RB: ["epa_per_play", "success_rate", "yards_per_carry", "explosive_rate", "stuff_rate"],
   WR: ["epa_per_play", "catch_rate", "yards_per_target", "yac_per_rec", "target_share", "adot"],
   TE: ["epa_per_play", "catch_rate", "yards_per_target", "yac_per_rec", "target_share", "adot"],
+  DL: PASS_RUSH, EDGE: PASS_RUSH,
+  LB: ["tfl_p100", "missed_tackle_pct", "yards_per_target_allowed", "passer_rating_allowed", "tackles_p100", "pressures_p100"],
+  CB: COVERAGE, S: COVERAGE,
 };
 // Short column headers for the player table (the full name shows on hover)
 const SHORT = {epa_per_play: "EPA/play", success_rate: "Success", cpoe: "CPOE", sack_rate: "Sack %", int_rate: "INT %",
   adot: "aDOT", yards_per_carry: "Yds/carry", explosive_rate: "10+ yd runs", stuff_rate: "Stuffed",
-  catch_rate: "Catch %", yards_per_target: "Yds/target", yac_per_rec: "YAC/catch", target_share: "Target share"};
-const QUALIFY = {QB: "100+ dropbacks", RB: "60+ carries", WR: "30+ targets", TE: "20+ targets"};
-const RATES = new Set(["success_rate", "sack_rate", "int_rate", "catch_rate", "explosive_rate", "stuff_rate", "target_share"]);
+  catch_rate: "Catch %", yards_per_target: "Yds/target", yac_per_rec: "YAC/catch", target_share: "Target share",
+  pressures_p100: "Press/100", sacks_p100: "Sacks/100", qb_hits_p100: "Hits/100", tfl_p100: "TFL/100",
+  tackles_p100: "Tkl/100", targets_p100: "Tgt/100", missed_tackle_pct: "Miss tkl %",
+  completion_pct_allowed: "Comp % alw", yards_per_target_allowed: "Yds/tgt alw", passer_rating_allowed: "Rating alw",
+  pd_per_target: "PD/tgt"};
+const QUALIFY = {QB: "100+ dropbacks", RB: "60+ carries", WR: "30+ targets", TE: "20+ targets",
+  DL: "250+ snaps", EDGE: "250+ snaps", LB: "250+ snaps", CB: "250+ snaps", S: "250+ snaps"};
+const RATES = new Set(["success_rate", "sack_rate", "int_rate", "catch_rate", "explosive_rate", "stuff_rate", "target_share",
+  "missed_tackle_pct", "completion_pct_allowed", "pd_per_target"]);
 function fmtStat(metric, v) {
   if (v == null) return "–";
   if (metric === "epa_per_play") return sgn(v);
   if (metric === "cpoe") return (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(1) + "%";
   if (RATES.has(metric)) return pct(v, 1);
-  return v.toFixed(1);   // yards
+  if (metric.endsWith("_p100")) return v.toFixed(2);   // per-100-snap rates are small numbers
+  return v.toFixed(1);   // yards, passer rating
 }
 // Percentile -> color class. Style stats (direction 0) are never judged good or bad.
 const tier = (p, dir) => dir === 0 || p == null ? "neu" : p >= 70 ? "hi" : p <= 30 ? "lo" : "md";
-let pos = "QB";
 
-function renderPos() {
-  document.querySelectorAll("#posBtns button").forEach(b => b.classList.toggle("on", b.dataset.pos === pos));
+function renderPos(side) {
+  const S = POS_SIDES[side], pos = S.current, id = name => $(name + S.ids);
+  id("posBtns").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.pos === pos));
   const metrics = POS_METRICS[pos];
-  const g = mapBy(D.posG.filter(r => r.position === pos), team, r => r.metric);
-  const lg = mapBy(D.posG.filter(r => r.position === pos), "LEAGUE", r => r.metric);
+  const groupRows = D[S.groups].filter(r => r.position === pos);
+  const g = mapBy(groupRows, team, r => r.metric), lg = mapBy(groupRows, "LEAGUE", r => r.metric);
   const any = g[metrics[0]];
-  $("posHead").innerHTML = any
+  id("posHead").innerHTML = any
     ? `${D.teams[team].name} ${POS_NAME[pos]} <span>· ${any.volume.toLocaleString()} ${any.volume_label}, all players combined</span>`
     : `No ${POS_NAME[pos]} data for this team yet`;
 
@@ -536,40 +565,44 @@ function renderPos() {
               <div class="hd num">Team</div><div class="hd num">Rank</div><div class="hd num lg">League</div>`;
   metrics.forEach(m => {
     const r = g[m], l = lg[m]; if (!r) return;
-    html += `<div>${r.label}${r.direction === 0 ? '<span class="style-tag" title="Describes how they play, not how well">style</span>' : ""}</div>
+    html += `<div>${r.label}${r.direction === 0 ? '<span class="style-tag" title="Describes how they are used, not how well they play">style</span>' : ""}</div>
       <div class="track" title="${r.pct}th percentile"><div class="fill ${tier(r.pct, r.direction)}" style="width:${Math.max(r.pct, 2)}%"></div><div class="mid"></div></div>
       <div class="num"><b>${fmtStat(m, r.value)}</b></div>
       <div class="num">${ord(r.rank)}</div>
       <div class="num lg">${fmtStat(m, l && l.value)}</div>`;
   });
-  $("posBars").innerHTML = html;
+  id("posBars").innerHTML = html;
 
   // 2) Strengths and weaknesses: the judged stats furthest from average (70th+ / 30th-)
   const judged = metrics.map(m => g[m]).filter(r => r && r.direction !== 0);
   const say = r => `${r.label}: ${fmtStat(r.metric, r.value)}, ${ord(r.rank)} of 32 (league ${fmtStat(r.metric, lg[r.metric] && lg[r.metric].value)})`;
   const strong = judged.filter(r => r.pct >= 70).sort((a, b) => b.pct - a.pct).slice(0, 2);
   const weak = judged.filter(r => r.pct <= 30).sort((a, b) => a.pct - b.pct).slice(0, 2);
-  $("posSW").innerHTML =
+  id("posSW").innerHTML =
     strong.map(r => `<li class="strong"><span class="tag">Strength</span>${say(r)}</li>`).join("") +
     weak.map(r => `<li class="weak"><span class="tag">Weakness</span>${say(r)}</li>`).join("") ||
     `<li><span class="tag">Profile</span>No stat sits in the top or bottom 30% of the league: this group is close to average across the board.</li>`;
 
   // 3) Player table: one row per player (most-used first), value + percentile chip per stat
   const players = new Map();
-  rows(D.posP, team).filter(r => r.position === pos).forEach(r => {
-    if (!players.has(r.player_id)) players.set(r.player_id, {name: r.player, volume: r.volume, label: r.volume_label, qualified: r.qualified, m: {}});
+  rows(D[S.players], team).filter(r => r.position === pos).forEach(r => {
+    if (!players.has(r.player_id)) players.set(r.player_id,
+      {name: r.player, detail: r.detail_position, volume: r.volume, qualified: r.qualified, m: {}});
     players.get(r.player_id).m[r.metric] = r;
   });
   const labels = Object.fromEntries(metrics.map(m => [m, g[m] ? g[m].label : m]));
   let t = `<tr><th>Player</th><th>${any ? cap(any.volume_label) : ""}</th>${metrics.map(m => `<th title="${labels[m]}">${SHORT[m]}</th>`).join("")}</tr>`;
   players.forEach(p => {
-    t += `<tr class="${p.qualified ? "" : "small"}"><td>${p.name}${p.qualified ? "" : " <small>(small sample)</small>"}</td><td>${p.volume}</td>` +
+    // Show the detailed roster position when it differs from the group (e.g. an OLB in EDGE)
+    const detail = p.detail && p.detail !== pos ? ` <small>${p.detail}</small>` : "";
+    t += `<tr class="${p.qualified ? "" : "small"}"><td>${p.name}${detail}${p.qualified ? "" : " <small>(small sample)</small>"}</td><td>${Math.round(p.volume)}</td>` +
       metrics.map(m => { const r = p.m[m]; if (!r) return "<td>–</td>";
-        const chip = p.qualified && r.pct != null ? `<span class="chip ${tier(r.pct, r.direction)}" title="${r.pct}th percentile among qualified ${pos}s">${r.pct}</span>` : "";
+        const chip = p.qualified && r.pct != null ? `<span class="chip ${tier(r.pct, r.direction)}" title="${r.pct}th percentile among qualified ${POS_NAME[pos]}">${r.pct}</span>` : "";
         return `<td>${fmtStat(m, r.value)}${chip}</td>`; }).join("") + "</tr>";
   });
-  $("posTable").innerHTML = players.size ? t : `<tr><td>No ${POS_NAME[pos]} with enough plays yet.</td></tr>`;
-  $("posCap").textContent = `Badges are percentiles among qualified ${pos}s league-wide (100 = best; green 70+, red 30 or lower). ` +
+  id("posTable").innerHTML = players.size ? t : `<tr><td>No ${POS_NAME[pos]} with enough playing time yet.</td></tr>`;
+  id("posCap").textContent = `Badges are percentiles among qualified ${POS_NAME[pos]} league-wide (100 = best; green 70+, red 30 or lower). ` +
+    (side === "def" ? `For "allowed" stats lower is better, so a high percentile means he allowed less. ` : "") +
     `Qualified = ${QUALIFY[pos]}; gray rows are below that and not ranked. "Style" stats describe how a player is used, not how well he plays, so they're never colored.`;
 }
 
@@ -596,8 +629,8 @@ function render() {
   document.querySelectorAll(".legend .tn").forEach(n => n.textContent = info.name);
   document.title = info.name + " — " + (tab === "off" ? "Offensive" : "Defensive") + " Scouting Report";
   $("eyebrow").textContent = (tab === "off" ? "Offensive" : "Defensive") + " scouting report · " + D.season + " regular season";
-  if (tab === "off") { takeaways(); renderDD(); renderPD(); renderRD(); renderRZ(); renderFD(); renderEff(); renderPos(); }
-  else { takeawaysDef(); renderDDD(); renderPDD(); renderRDD(); renderRZD(); renderFDD(); renderEffD(); }
+  if (tab === "off") { takeaways(); renderDD(); renderPD(); renderRD(); renderRZ(); renderFD(); renderEff(); renderPos("off"); }
+  else { takeawaysDef(); renderDDD(); renderPDD(); renderRDD(); renderRZD(); renderFDD(); renderEffD(); renderPos("def"); }
 }
 
 // ---------- init ----------
@@ -612,12 +645,15 @@ if (D.teams[hashTeam.toUpperCase()]) team = hashTeam.toUpperCase();   // #kc-def
 sel.value = team;
 // setTab (not just render) so the address updates to the new team too
 sel.addEventListener("change", () => { team = sel.value; setTab(tab); });
-// Position buttons (QB / RB / WR / TE) in section 8
-$("posBtns").innerHTML = POS.map(p => `<button data-pos="${p}" role="tab">${p}</button>`).join("");
-document.querySelectorAll("#posBtns button").forEach(b => b.addEventListener("click", () => { pos = b.dataset.pos; renderPos(); }));
+// Position buttons in section 8 of each tab
+for (const [side, S] of Object.entries(POS_SIDES)) {
+  $("posBtns" + S.ids).innerHTML = S.list.map(p => `<button data-pos="${p}" role="tab">${p}</button>`).join("");
+  $("posBtns" + S.ids).querySelectorAll("button").forEach(b =>
+    b.addEventListener("click", () => { S.current = b.dataset.pos; renderPos(side); }));
+}
 $("btnOff").addEventListener("click", () => setTab("off"));
 $("btnDef").addEventListener("click", () => setTab("def"));
-$("footer").textContent = `Data: nflverse play-by-play, ${D.season} regular season through Week ${D.lastWeek}.`;
+$("footer").textContent = `Data: nflverse play-by-play, rosters and snap counts; defensive charting from Pro Football Reference (via nflverse). ${D.season} regular season through Week ${D.lastWeek}.`;
 setTab(hashTab === "def" ? "def" : "off");
 </script>
 </body>

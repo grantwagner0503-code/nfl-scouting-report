@@ -23,6 +23,8 @@ BASE_URL = "https://github.com/nflverse/nflverse-data/releases/download"
 SOURCES = {
     "pbp": f"pbp/play_by_play_{SEASON}.parquet",       # one row per play
     "rosters": f"rosters/roster_{SEASON}.parquet",      # one row per player: position, team, ids
+    "snap_counts": f"snap_counts/snap_counts_{SEASON}.parquet",     # one row per player per game: snaps played
+    "pfr_def": f"pfr_advstats/advstats_week_def_{SEASON}.parquet",  # Pro Football Reference: pressures, coverage...
 }
 
 

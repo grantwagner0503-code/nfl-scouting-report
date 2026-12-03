@@ -87,6 +87,7 @@ The project is **built and working**. The spec above is the original brief; wher
 
 ## What exists
 - Full pipeline: `scripts/load_data.py` (downloads latest nflverse data into DuckDB) then `scripts/build_dashboard.py` (runs the SQL, writes CSVs, builds `output/dashboard.html`).
+- **Position breakdown (Defense tab, section 8)** — Phase 2: DL / EDGE / LB / CB / S. `load_data.py` also loads `snap_counts` and `pfr_def` (PFR weekly defensive charting). `def_players` view in `01` joins snaps (base) + PFR stats (same PFR id + team) + play-by-play TFL/passes defended (via roster pfr_id -> gsis_id); 99.7% of defensive snaps link to the roster, unmatched players fall back to the snap-count position. EDGE = DE + OLBs with pressures >= targets. Qualify at 250 snaps. Passer rating allowed is computed from summed components. Queries `15_defense_players.sql` / `16_defense_position_groups.sql`. The template's `renderPos(side)` serves both tabs via `POS_SIDES`.
 - **Position breakdown (Offense tab, section 8)** — Phase 1 of the position plan: QB/RB/WR/TE group bars (percentile vs. 31 teams, rank, league), auto strengths/weaknesses (judged stats at 70th+ / 30th-), and a player table with percentile badges. Data: `rosters` table (loaded by `load_data.py` via its `SOURCES` dict) → `skill_plays` view in `01` → `13_offense_players.sql` (players) and `14_offense_position_groups.sql` (groups). Metric list + direction (1 / -1 / 0 = style, never colored) lives in the SQL `metrics` CTE; display order/short labels in `POS_METRICS` / `SHORT` in the template.
 - **Offense and Defense tabs** in the dashboard, driven by SQL files `02`-`06` (offense) and `08`-`12` (defense). `07_team_summary.sql` supplies the header (record, games, plays). Run direction lives inside `03_pass_direction_depth.sql`.
 - **Live site:** https://grantwagner0503-code.github.io/nfl-scouting-report/ (repo `grantwagner0503-code/nfl-scouting-report`, public). `.github/workflows/update-dashboard.yml` rebuilds and publishes it every Tuesday 12:00 UTC and on every push to `main`. First run passed 2026-12-02. Package versions are pinned in `requirements.txt`.
@@ -112,7 +113,8 @@ open output/dashboard.html
 - Charts verified on the live site 2026-12-02: all 13 draw on both tabs, team switching works, no console errors. (A local `file://` preview has no network, so Chart.js won't load there.)
 - Shareable links: the address is `#TEAM-tab` (e.g. `#KC-def`, case-insensitive), updated on every team/tab switch and read on load; unknown values fall back to Titans/Offense.
 - Workflow uses Node 24 action versions (checkout v7, setup-python v7 on Python 3.12, configure-pages v6, upload-pages-artifact v5, deploy-pages v5).
-- Position plan, still to build: Phase 2 defense (DL/LB/CB/S via `snap_counts` + PFR `pfr_advstats` def; add to `SOURCES`, credit Pro Football Reference in the footer), Phase 3 OL as group-only proxies (pressure/sack rate, yards before contact). Possible Phase 1 add-ons: RB receiving, PFR drops / yards after contact.
+- Position plan, still to build: Phase 3 OL as group-only proxies (pressure/sack rate allowed, yards before contact via PFR pass/rush advstats). Possible add-ons: RB receiving, PFR drops / yards after contact, defensive takeaways in the position cards.
+- Page is ~2 MB raw but ~133 KB gzipped (GitHub Pages serves gzip), so size is fine.
 - Not built: a Tableau version (the CSVs in `output/csv/` are ready for it).
 
 ## Working style

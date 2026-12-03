@@ -1,0 +1,925 @@
+team,position,volume,volume_label,metric,label,direction,value,rank,pct
+ARI,CB,1985.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.584,18,45.0
+ARI,CB,1985.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.083,11,68.0
+ARI,CB,1985.0,snaps,passer_rating_allowed,Passer rating allowed,-1,94.944,20,39.0
+ARI,CB,1985.0,snaps,pd_per_target,Passes defended per target,1,0.14,17,48.0
+ARI,CB,1985.0,snaps,targets_p100,Targets per 100 snaps,0,8.967,15,55.0
+ARI,CB,1985.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.118,17,48.0
+ARI,DL,1166.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.082,10,71.0
+ARI,DL,1166.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.63,16,52.0
+ARI,DL,1166.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.686,16,52.0
+ARI,DL,1166.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.515,12,65.0
+ARI,DL,1166.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.372,3,94.0
+ARI,EDGE,1613.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.059,8,77.0
+ARI,EDGE,1613.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.86,31,3.0
+ARI,EDGE,1613.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.744,27,16.0
+ARI,EDGE,1613.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.496,30,6.0
+ARI,EDGE,1613.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.868,26,19.0
+ARI,LB,2297.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.077,22,32.0
+ARI,LB,2297.0,snaps,passer_rating_allowed,Passer rating allowed,-1,102.455,27,16.0
+ARI,LB,2297.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.74,16,52.0
+ARI,LB,2297.0,snaps,tackles_p100,Tackles per 100 snaps,0,10.492,30,6.0
+ARI,LB,2297.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.522,30,6.0
+ARI,LB,2297.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.304,27,16.0
+ARI,S,1530.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.597,19,42.0
+ARI,S,1530.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.09,20,39.0
+ARI,S,1530.0,snaps,passer_rating_allowed,Passer rating allowed,-1,113.079,29,10.0
+ARI,S,1530.0,snaps,pd_per_target,Passes defended per target,1,0.097,28,13.0
+ARI,S,1530.0,snaps,targets_p100,Targets per 100 snaps,0,4.706,28,13.0
+ARI,S,1530.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,9.694,29,10.0
+ATL,CB,1755.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.56,11,68.0
+ATL,CB,1755.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.1,18,42.0
+ATL,CB,1755.0,snaps,passer_rating_allowed,Passer rating allowed,-1,104.917,30,6.0
+ATL,CB,1755.0,snaps,pd_per_target,Passes defended per target,1,0.137,19,42.0
+ATL,CB,1755.0,snaps,targets_p100,Targets per 100 snaps,0,9.972,6,84.0
+ATL,CB,1755.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.537,21,35.0
+ATL,DL,1579.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.06,6,84.0
+ATL,DL,1579.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.343,6,84.0
+ATL,DL,1579.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.823,7,81.0
+ATL,DL,1579.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.443,17,48.0
+ATL,DL,1579.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.887,16,52.0
+ATL,EDGE,1387.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.029,1,100.0
+ATL,EDGE,1387.0,snaps,pressures_p100,Pressures per 100 snaps,1,4.11,3,94.0
+ATL,EDGE,1387.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,2.163,1,100.0
+ATL,EDGE,1387.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.829,14,58.0
+ATL,EDGE,1387.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.937,23,29.0
+ATL,LB,1673.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.091,29,10.0
+ATL,LB,1673.0,snaps,passer_rating_allowed,Passer rating allowed,-1,85.867,13,61.0
+ATL,LB,1673.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.717,18,45.0
+ATL,LB,1673.0,snaps,tackles_p100,Tackles per 100 snaps,0,10.759,28,13.0
+ATL,LB,1673.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.717,17,48.0
+ATL,LB,1673.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.054,11,68.0
+ATL,S,1723.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.71,30,6.0
+ATL,S,1723.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.064,10,71.0
+ATL,S,1723.0,snaps,passer_rating_allowed,Passer rating allowed,-1,109.207,25,23.0
+ATL,S,1723.0,snaps,pd_per_target,Passes defended per target,1,0.108,23,26.0
+ATL,S,1723.0,snaps,targets_p100,Targets per 100 snaps,0,5.398,14,58.0
+ATL,S,1723.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.86,13,61.0
+BAL,CB,1865.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.613,26,19.0
+BAL,CB,1865.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.101,22,32.0
+BAL,CB,1865.0,snaps,passer_rating_allowed,Passer rating allowed,-1,98.556,23,29.0
+BAL,CB,1865.0,snaps,pd_per_target,Passes defended per target,1,0.135,21,35.0
+BAL,CB,1865.0,snaps,targets_p100,Targets per 100 snaps,0,8.74,19,42.0
+BAL,CB,1865.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.571,22,32.0
+BAL,DL,1439.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.141,28,13.0
+BAL,DL,1439.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.946,11,68.0
+BAL,DL,1439.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.181,2,97.0
+BAL,DL,1439.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.278,28,13.0
+BAL,DL,1439.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.764,19,42.0
+BAL,EDGE,1861.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.094,20,39.0
+BAL,EDGE,1861.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.848,23,29.0
+BAL,EDGE,1861.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.913,20,39.0
+BAL,EDGE,1861.0,snaps,sacks_p100,Sacks per 100 snaps,1,1.102,8,77.0
+BAL,EDGE,1861.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.075,20,39.0
+BAL,LB,1386.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.045,3,94.0
+BAL,LB,1386.0,snaps,passer_rating_allowed,Passer rating allowed,-1,69.792,2,97.0
+BAL,LB,1386.0,snaps,pressures_p100,Pressures per 100 snaps,0,1.082,6,84.0
+BAL,LB,1386.0,snaps,tackles_p100,Tackles per 100 snaps,0,13.925,7,81.0
+BAL,LB,1386.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.722,16,52.0
+BAL,LB,1386.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.774,8,77.0
+BAL,S,2062.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.732,32,0.0
+BAL,S,2062.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.071,13,61.0
+BAL,S,2062.0,snaps,passer_rating_allowed,Passer rating allowed,-1,127.046,32,0.0
+BAL,S,2062.0,snaps,pd_per_target,Passes defended per target,1,0.063,31,3.0
+BAL,S,2062.0,snaps,targets_p100,Targets per 100 snaps,0,5.432,13,61.0
+BAL,S,2062.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,10.527,32,0.0
+BUF,CB,1873.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.497,1,100.0
+BUF,CB,1873.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.1,18,42.0
+BUF,CB,1873.0,snaps,passer_rating_allowed,Passer rating allowed,-1,75.922,4,90.0
+BUF,CB,1873.0,snaps,pd_per_target,Passes defended per target,1,0.175,4,90.0
+BUF,CB,1873.0,snaps,targets_p100,Targets per 100 snaps,0,9.77,8,77.0
+BUF,CB,1873.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.918,3,94.0
+BUF,DL,948.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.195,32,0.0
+BUF,DL,948.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.582,18,45.0
+BUF,DL,948.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.738,12,65.0
+BUF,DL,948.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.211,30,6.0
+BUF,DL,948.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.949,15,55.0
+BUF,EDGE,2223.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.091,19,42.0
+BUF,EDGE,2223.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.959,5,87.0
+BUF,EDGE,2223.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.979,2,97.0
+BUF,EDGE,2223.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.9,12,65.0
+BUF,EDGE,2223.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.125,17,48.0
+BUF,LB,1230.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.073,21,35.0
+BUF,LB,1230.0,snaps,passer_rating_allowed,Passer rating allowed,-1,77.574,8,77.0
+BUF,LB,1230.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.569,25,23.0
+BUF,LB,1230.0,snaps,tackles_p100,Tackles per 100 snaps,0,12.439,19,42.0
+BUF,LB,1230.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.65,24,26.0
+BUF,LB,1230.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.882,10,71.0
+BUF,S,1611.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.588,17,48.0
+BUF,S,1611.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.084,18,45.0
+BUF,S,1611.0,snaps,passer_rating_allowed,Passer rating allowed,-1,87.822,15,55.0
+BUF,S,1611.0,snaps,pd_per_target,Passes defended per target,1,0.113,21,35.0
+BUF,S,1611.0,snaps,targets_p100,Targets per 100 snaps,0,6.021,5,87.0
+BUF,S,1611.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.412,21,35.0
+CAR,CB,1813.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.605,24,26.0
+CAR,CB,1813.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.092,13,61.0
+CAR,CB,1813.0,snaps,passer_rating_allowed,Passer rating allowed,-1,89.212,16,52.0
+CAR,CB,1813.0,snaps,pd_per_target,Passes defended per target,1,0.153,13,61.0
+CAR,CB,1813.0,snaps,targets_p100,Targets per 100 snaps,0,8.66,20,39.0
+CAR,CB,1813.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.898,14,58.0
+CAR,DL,1627.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.07,9,74.0
+CAR,DL,1627.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.168,28,13.0
+CAR,DL,1627.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.676,17,48.0
+CAR,DL,1627.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.061,32,0.0
+CAR,DL,1627.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.43,30,6.0
+CAR,EDGE,1505.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.081,17,48.0
+CAR,EDGE,1505.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.189,18,45.0
+CAR,EDGE,1505.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.864,23,29.0
+CAR,EDGE,1505.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.731,21,35.0
+CAR,EDGE,1505.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.794,4,90.0
+CAR,LB,1503.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.05,4,90.0
+CAR,LB,1503.0,snaps,passer_rating_allowed,Passer rating allowed,-1,76.531,6,84.0
+CAR,LB,1503.0,snaps,pressures_p100,Pressures per 100 snaps,0,1.065,9,74.0
+CAR,LB,1503.0,snaps,tackles_p100,Tackles per 100 snaps,0,10.047,31,3.0
+CAR,LB,1503.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.665,23,29.0
+CAR,LB,1503.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.01,1,100.0
+CAR,S,1858.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.559,14,58.0
+CAR,S,1858.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.113,26,19.0
+CAR,S,1858.0,snaps,passer_rating_allowed,Passer rating allowed,-1,97.737,19,42.0
+CAR,S,1858.0,snaps,pd_per_target,Passes defended per target,1,0.108,23,26.0
+CAR,S,1858.0,snaps,targets_p100,Targets per 100 snaps,0,5.005,23,29.0
+CAR,S,1858.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.548,23,29.0
+CHI,CB,1650.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.601,21,35.0
+CHI,CB,1650.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.133,30,6.0
+CHI,CB,1650.0,snaps,passer_rating_allowed,Passer rating allowed,-1,98.902,25,23.0
+CHI,CB,1650.0,snaps,pd_per_target,Passes defended per target,1,0.115,26,19.0
+CHI,CB,1650.0,snaps,targets_p100,Targets per 100 snaps,0,8.97,14,58.0
+CHI,CB,1650.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,9.318,31,3.0
+CHI,DL,1163.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.095,13,61.0
+CHI,DL,1163.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.72,15,55.0
+CHI,DL,1163.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.602,21,35.0
+CHI,DL,1163.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.559,11,68.0
+CHI,DL,1163.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.118,7,81.0
+CHI,EDGE,1435.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.031,2,97.0
+CHI,EDGE,1435.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.345,12,65.0
+CHI,EDGE,1435.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.976,16,52.0
+CHI,EDGE,1435.0,snaps,sacks_p100,Sacks per 100 snaps,1,1.045,10,71.0
+CHI,EDGE,1435.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.394,9,74.0
+CHI,LB,1476.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.069,18,45.0
+CHI,LB,1476.0,snaps,passer_rating_allowed,Passer rating allowed,-1,75.879,4,90.0
+CHI,LB,1476.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.542,28,13.0
+CHI,LB,1476.0,snaps,tackles_p100,Tackles per 100 snaps,0,8.198,32,0.0
+CHI,LB,1476.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.678,21,35.0
+CHI,LB,1476.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.663,6,84.0
+CHI,S,1383.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.644,23,29.0
+CHI,S,1383.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.067,11,68.0
+CHI,S,1383.0,snaps,passer_rating_allowed,Passer rating allowed,-1,102.013,22,32.0
+CHI,S,1383.0,snaps,pd_per_target,Passes defended per target,1,0.153,9,74.0
+CHI,S,1383.0,snaps,targets_p100,Targets per 100 snaps,0,4.266,30,6.0
+CHI,S,1383.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.051,18,45.0
+CIN,CB,2097.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.545,5,87.0
+CIN,CB,2097.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.098,17,48.0
+CIN,CB,2097.0,snaps,passer_rating_allowed,Passer rating allowed,-1,91.83,18,45.0
+CIN,CB,2097.0,snaps,pd_per_target,Passes defended per target,1,0.152,14,58.0
+CIN,CB,2097.0,snaps,targets_p100,Targets per 100 snaps,0,9.108,12,65.0
+CIN,CB,2097.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.88,13,61.0
+CIN,DL,1577.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.102,16,52.0
+CIN,DL,1577.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.917,2,97.0
+CIN,DL,1577.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.888,6,84.0
+CIN,DL,1577.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.698,7,81.0
+CIN,DL,1577.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.141,6,84.0
+CIN,EDGE,1505.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.088,18,45.0
+CIN,EDGE,1505.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.588,6,84.0
+CIN,EDGE,1505.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.731,29,10.0
+CIN,EDGE,1505.0,snaps,sacks_p100,Sacks per 100 snaps,1,1.196,4,90.0
+CIN,EDGE,1505.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.329,10,71.0
+CIN,LB,1419.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.068,14,58.0
+CIN,LB,1419.0,snaps,passer_rating_allowed,Passer rating allowed,-1,85.293,12,65.0
+CIN,LB,1419.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.705,19,42.0
+CIN,LB,1419.0,snaps,tackles_p100,Tackles per 100 snaps,0,13.601,10,71.0
+CIN,LB,1419.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.846,9,74.0
+CIN,LB,1419.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.901,23,29.0
+CIN,S,1452.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.524,6,84.0
+CIN,S,1452.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.129,31,3.0
+CIN,S,1452.0,snaps,passer_rating_allowed,Passer rating allowed,-1,63.821,3,94.0
+CIN,S,1452.0,snaps,pd_per_target,Passes defended per target,1,0.134,14,55.0
+CIN,S,1452.0,snaps,targets_p100,Targets per 100 snaps,0,5.647,12,65.0
+CIN,S,1452.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.232,20,39.0
+CLE,CB,1887.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.543,4,90.0
+CLE,CB,1887.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.108,27,16.0
+CLE,CB,1887.0,snaps,passer_rating_allowed,Passer rating allowed,-1,79.749,7,81.0
+CLE,CB,1887.0,snaps,pd_per_target,Passes defended per target,1,0.161,8,77.0
+CLE,CB,1887.0,snaps,targets_p100,Targets per 100 snaps,0,9.857,7,81.0
+CLE,CB,1887.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.027,16,52.0
+CLE,DL,1472.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.147,29,10.0
+CLE,DL,1472.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.31,8,77.0
+CLE,DL,1472.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.815,8,77.0
+CLE,DL,1472.0,snaps,sacks_p100,Sacks per 100 snaps,1,1.155,1,100.0
+CLE,DL,1472.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.902,1,100.0
+CLE,EDGE,1458.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.184,32,0.0
+CLE,EDGE,1458.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.263,29,10.0
+CLE,EDGE,1458.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.892,21,35.0
+CLE,EDGE,1458.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.412,31,3.0
+CLE,EDGE,1458.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.166,16,52.0
+CLE,LB,1403.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.064,10,71.0
+CLE,LB,1403.0,snaps,passer_rating_allowed,Passer rating allowed,-1,93.385,22,32.0
+CLE,LB,1403.0,snaps,pressures_p100,Pressures per 100 snaps,0,1.069,8,77.0
+CLE,LB,1403.0,snaps,tackles_p100,Tackles per 100 snaps,0,13.614,9,74.0
+CLE,LB,1403.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.069,3,94.0
+CLE,LB,1403.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.662,19,42.0
+CLE,S,1668.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.545,10,71.0
+CLE,S,1668.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.108,23,29.0
+CLE,S,1668.0,snaps,passer_rating_allowed,Passer rating allowed,-1,95.833,18,45.0
+CLE,S,1668.0,snaps,pd_per_target,Passes defended per target,1,0.136,13,61.0
+CLE,S,1668.0,snaps,targets_p100,Targets per 100 snaps,0,5.276,18,45.0
+CLE,S,1668.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.5,8,77.0
+DAL,CB,1793.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.604,23,29.0
+DAL,CB,1793.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.115,28,13.0
+DAL,CB,1793.0,snaps,passer_rating_allowed,Passer rating allowed,-1,110.193,31,3.0
+DAL,CB,1793.0,snaps,pd_per_target,Passes defended per target,1,0.128,24,26.0
+DAL,CB,1793.0,snaps,targets_p100,Targets per 100 snaps,0,8.31,26,19.0
+DAL,CB,1793.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.96,23,29.0
+DAL,DL,1432.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.051,4,90.0
+DAL,DL,1432.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.793,3,94.0
+DAL,DL,1432.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.628,20,39.0
+DAL,DL,1432.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.943,2,97.0
+DAL,DL,1432.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.606,2,97.0
+DAL,EDGE,2068.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.058,6,84.0
+DAL,EDGE,2068.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.24,16,52.0
+DAL,EDGE,2068.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.822,25,23.0
+DAL,EDGE,2068.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.701,24,26.0
+DAL,EDGE,2068.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.87,25,23.0
+DAL,LB,1587.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.071,19,42.0
+DAL,LB,1587.0,snaps,passer_rating_allowed,Passer rating allowed,-1,96.181,24,26.0
+DAL,LB,1587.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.504,30,6.0
+DAL,LB,1587.0,snaps,tackles_p100,Tackles per 100 snaps,0,10.775,27,16.0
+DAL,LB,1587.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.63,26,19.0
+DAL,LB,1587.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.875,22,32.0
+DAL,S,2040.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.711,31,3.0
+DAL,S,2040.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.06,8,77.0
+DAL,S,2040.0,snaps,passer_rating_allowed,Passer rating allowed,-1,113.228,30,6.0
+DAL,S,2040.0,snaps,pd_per_target,Passes defended per target,1,0.181,6,84.0
+DAL,S,2040.0,snaps,targets_p100,Targets per 100 snaps,0,4.069,32,0.0
+DAL,S,2040.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.843,26,19.0
+DEN,CB,2095.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.553,9,74.0
+DEN,CB,2095.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.117,29,10.0
+DEN,CB,2095.0,snaps,passer_rating_allowed,Passer rating allowed,-1,80.154,8,77.0
+DEN,CB,2095.0,snaps,pd_per_target,Passes defended per target,1,0.137,20,39.0
+DEN,CB,2095.0,snaps,targets_p100,Targets per 100 snaps,0,9.069,13,61.0
+DEN,CB,2095.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.0,5,87.0
+DEN,DL,799.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.185,30,6.0
+DEN,DL,799.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.378,5,87.0
+DEN,DL,799.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.252,1,100.0
+DEN,DL,799.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.751,4,90.0
+DEN,DL,799.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.001,14,58.0
+DEN,EDGE,2600.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.068,10,71.0
+DEN,EDGE,2600.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.115,19,42.0
+DEN,EDGE,2600.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.5,5,87.0
+DEN,EDGE,2600.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.712,23,29.0
+DEN,EDGE,2600.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.962,22,32.0
+DEN,LB,1398.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.097,31,3.0
+DEN,LB,1398.0,snaps,passer_rating_allowed,Passer rating allowed,-1,88.068,15,55.0
+DEN,LB,1398.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.858,14,58.0
+DEN,LB,1398.0,snaps,tackles_p100,Tackles per 100 snaps,0,11.946,21,35.0
+DEN,LB,1398.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.787,12,65.0
+DEN,LB,1398.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.545,18,45.0
+DEN,S,1534.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.606,20,39.0
+DEN,S,1534.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.128,30,6.0
+DEN,S,1534.0,snaps,passer_rating_allowed,Passer rating allowed,-1,77.967,9,74.0
+DEN,S,1534.0,snaps,pd_per_target,Passes defended per target,1,0.197,3,94.0
+DEN,S,1534.0,snaps,targets_p100,Targets per 100 snaps,0,4.302,29,10.0
+DEN,S,1534.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.515,22,32.0
+DET,CB,1962.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.571,15,55.0
+DET,CB,1962.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.08,8,77.0
+DET,CB,1962.0,snaps,passer_rating_allowed,Passer rating allowed,-1,87.002,12,65.0
+DET,CB,1962.0,snaps,pd_per_target,Passes defended per target,1,0.147,15,55.0
+DET,CB,1962.0,snaps,targets_p100,Targets per 100 snaps,0,9.378,11,68.0
+DET,CB,1962.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.12,18,45.0
+DET,DL,1333.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.026,2,97.0
+DET,DL,1333.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.326,7,81.0
+DET,DL,1333.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.75,11,68.0
+DET,DL,1333.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.713,5,87.0
+DET,DL,1333.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.675,23,29.0
+DET,EDGE,1693.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.039,4,90.0
+DET,EDGE,1693.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.367,10,71.0
+DET,EDGE,1693.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.359,8,77.0
+DET,EDGE,1693.0,snaps,sacks_p100,Sacks per 100 snaps,1,1.152,6,84.0
+DET,EDGE,1693.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.122,18,45.0
+DET,LB,1862.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.029,2,97.0
+DET,LB,1862.0,snaps,passer_rating_allowed,Passer rating allowed,-1,108.388,29,10.0
+DET,LB,1862.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.913,13,61.0
+DET,LB,1862.0,snaps,tackles_p100,Tackles per 100 snaps,0,10.902,26,19.0
+DET,LB,1862.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.806,11,68.0
+DET,LB,1862.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.426,29,10.0
+DET,S,1487.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.505,2,97.0
+DET,S,1487.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.045,4,90.0
+DET,S,1487.0,snaps,passer_rating_allowed,Passer rating allowed,-1,78.045,10,71.0
+DET,S,1487.0,snaps,pd_per_target,Passes defended per target,1,0.165,7,81.0
+DET,S,1487.0,snaps,targets_p100,Targets per 100 snaps,0,6.12,4,90.0
+DET,S,1487.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.022,5,87.0
+GB,CB,1566.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.63,27,16.0
+GB,CB,1566.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.102,25,23.0
+GB,CB,1566.0,snaps,passer_rating_allowed,Passer rating allowed,-1,88.829,15,55.0
+GB,CB,1566.0,snaps,pd_per_target,Passes defended per target,1,0.145,16,52.0
+GB,CB,1566.0,snaps,targets_p100,Targets per 100 snaps,0,8.812,17,48.0
+GB,CB,1566.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.761,10,71.0
+GB,DL,1637.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.139,27,16.0
+GB,DL,1637.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.161,29,6.0
+GB,DL,1637.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.367,31,3.0
+GB,DL,1637.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.458,16,52.0
+GB,DL,1637.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.672,24,26.0
+GB,EDGE,1690.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.061,9,74.0
+GB,EDGE,1690.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.84,24,26.0
+GB,EDGE,1690.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.828,24,26.0
+GB,EDGE,1690.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.799,16,52.0
+GB,EDGE,1690.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.065,21,35.0
+GB,LB,1530.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.085,25,23.0
+GB,LB,1530.0,snaps,passer_rating_allowed,Passer rating allowed,-1,87.5,14,58.0
+GB,LB,1530.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.588,24,26.0
+GB,LB,1530.0,snaps,tackles_p100,Tackles per 100 snaps,0,10.588,29,10.0
+GB,LB,1530.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.784,13,61.0
+GB,LB,1530.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.257,26,19.0
+GB,S,2058.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.547,11,68.0
+GB,S,2058.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.059,7,81.0
+GB,S,2058.0,snaps,passer_rating_allowed,Passer rating allowed,-1,60.524,2,97.0
+GB,S,2058.0,snaps,pd_per_target,Passes defended per target,1,0.188,5,87.0
+GB,S,2058.0,snaps,targets_p100,Targets per 100 snaps,0,5.685,11,68.0
+GB,S,2058.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.991,2,97.0
+HOU,CB,1498.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.545,6,84.0
+HOU,CB,1498.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.101,20,39.0
+HOU,CB,1498.0,snaps,passer_rating_allowed,Passer rating allowed,-1,85.133,11,68.0
+HOU,CB,1498.0,snaps,pd_per_target,Passes defended per target,1,0.159,10,71.0
+HOU,CB,1498.0,snaps,targets_p100,Targets per 100 snaps,0,8.812,18,45.0
+HOU,CB,1498.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.114,26,19.0
+HOU,DL,1301.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.096,14,58.0
+HOU,DL,1301.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.46,22,32.0
+HOU,DL,1301.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.384,30,6.0
+HOU,DL,1301.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.423,20,39.0
+HOU,DL,1301.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.692,22,32.0
+HOU,EDGE,1669.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.05,5,87.0
+HOU,EDGE,1669.0,snaps,pressures_p100,Pressures per 100 snaps,1,4.614,1,100.0
+HOU,EDGE,1669.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.498,6,84.0
+HOU,EDGE,1669.0,snaps,sacks_p100,Sacks per 100 snaps,1,1.528,1,100.0
+HOU,EDGE,1669.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.917,1,100.0
+HOU,LB,1465.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.087,27,16.0
+HOU,LB,1465.0,snaps,passer_rating_allowed,Passer rating allowed,-1,93.343,21,35.0
+HOU,LB,1465.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.478,31,3.0
+HOU,LB,1465.0,snaps,tackles_p100,Tackles per 100 snaps,0,11.468,23,29.0
+HOU,LB,1465.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.546,29,10.0
+HOU,LB,1465.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.537,17,48.0
+HOU,S,1977.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.593,18,45.0
+HOU,S,1977.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.077,14,58.0
+HOU,S,1977.0,snaps,passer_rating_allowed,Passer rating allowed,-1,88.389,16,52.0
+HOU,S,1977.0,snaps,pd_per_target,Passes defended per target,1,0.12,20,39.0
+HOU,S,1977.0,snaps,targets_p100,Targets per 100 snaps,0,7.587,1,100.0
+HOU,S,1977.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.647,10,71.0
+IND,CB,2022.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.561,12,65.0
+IND,CB,2022.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.077,5,87.0
+IND,CB,2022.0,snaps,passer_rating_allowed,Passer rating allowed,-1,96.265,22,32.0
+IND,CB,2022.0,snaps,pd_per_target,Passes defended per target,1,0.14,18,45.0
+IND,CB,2022.0,snaps,targets_p100,Targets per 100 snaps,0,8.111,29,10.0
+IND,CB,2022.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.97,24,26.0
+IND,DL,1684.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.061,7,81.0
+IND,DL,1684.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.078,9,74.0
+IND,DL,1684.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.713,13,61.0
+IND,DL,1684.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.713,6,84.0
+IND,DL,1684.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.01,11,68.0
+IND,EDGE,1588.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.115,28,13.0
+IND,EDGE,1588.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.519,25,23.0
+IND,EDGE,1588.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.008,15,55.0
+IND,EDGE,1588.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.535,28,13.0
+IND,EDGE,1588.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.441,31,3.0
+IND,LB,1501.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.071,20,39.0
+IND,LB,1501.0,snaps,passer_rating_allowed,Passer rating allowed,-1,111.92,31,3.0
+IND,LB,1501.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.4,32,0.0
+IND,LB,1501.0,snaps,tackles_p100,Tackles per 100 snaps,0,13.924,8,77.0
+IND,LB,1501.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.666,22,32.0
+IND,LB,1501.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.629,32,0.0
+IND,S,1508.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.535,9,74.0
+IND,S,1508.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.092,21,35.0
+IND,S,1508.0,snaps,passer_rating_allowed,Passer rating allowed,-1,110.563,26,19.0
+IND,S,1508.0,snaps,pd_per_target,Passes defended per target,1,0.141,11,68.0
+IND,S,1508.0,snaps,targets_p100,Targets per 100 snaps,0,4.708,27,16.0
+IND,S,1508.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,10.056,31,3.0
+JAX,CB,1262.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.581,17,48.0
+JAX,CB,1262.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.098,16,52.0
+JAX,CB,1262.0,snaps,passer_rating_allowed,Passer rating allowed,-1,77.237,6,84.0
+JAX,CB,1262.0,snaps,pd_per_target,Passes defended per target,1,0.11,28,13.0
+JAX,CB,1262.0,snaps,targets_p100,Targets per 100 snaps,0,10.777,2,97.0
+JAX,CB,1262.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.154,19,42.0
+JAX,DL,1300.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.091,11,68.0
+JAX,DL,1300.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.538,20,39.0
+JAX,DL,1300.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.538,25,23.0
+JAX,DL,1300.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.269,29,10.0
+JAX,DL,1300.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.231,32,0.0
+JAX,EDGE,1369.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.101,22,32.0
+JAX,EDGE,1369.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.433,8,77.0
+JAX,EDGE,1369.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.169,12,65.0
+JAX,EDGE,1369.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.73,22,32.0
+JAX,EDGE,1369.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.096,19,42.0
+JAX,LB,1582.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.088,28,13.0
+JAX,LB,1582.0,snaps,passer_rating_allowed,Passer rating allowed,-1,83.712,11,68.0
+JAX,LB,1582.0,snaps,pressures_p100,Pressures per 100 snaps,0,1.58,2,97.0
+JAX,LB,1582.0,snaps,tackles_p100,Tackles per 100 snaps,0,12.389,20,39.0
+JAX,LB,1582.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.011,7,81.0
+JAX,LB,1582.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.136,12,65.0
+JAX,S,1492.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.573,15,55.0
+JAX,S,1492.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.069,12,65.0
+JAX,S,1492.0,snaps,passer_rating_allowed,Passer rating allowed,-1,91.861,17,48.0
+JAX,S,1492.0,snaps,pd_per_target,Passes defended per target,1,0.133,16,52.0
+JAX,S,1492.0,snaps,targets_p100,Targets per 100 snaps,0,5.027,22,32.0
+JAX,S,1492.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.147,6,84.0
+KC,CB,1751.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.574,16,52.0
+KC,CB,1751.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.093,14,58.0
+KC,CB,1751.0,snaps,passer_rating_allowed,Passer rating allowed,-1,76.566,5,87.0
+KC,CB,1751.0,snaps,pd_per_target,Passes defended per target,1,0.166,6,84.0
+KC,CB,1751.0,snaps,targets_p100,Targets per 100 snaps,0,9.652,9,74.0
+KC,CB,1751.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.396,7,81.0
+KC,DL,1189.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.188,31,3.0
+KC,DL,1189.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.009,31,3.0
+KC,DL,1189.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.168,32,0.0
+KC,DL,1189.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.336,23,29.0
+KC,DL,1189.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.336,31,3.0
+KC,EDGE,1719.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.077,15,55.0
+KC,EDGE,1719.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.083,21,35.0
+KC,EDGE,1719.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.454,7,81.0
+KC,EDGE,1719.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.756,19,42.0
+KC,EDGE,1719.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.396,8,77.0
+KC,LB,1578.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.052,6,84.0
+KC,LB,1578.0,snaps,passer_rating_allowed,Passer rating allowed,-1,70.299,3,94.0
+KC,LB,1578.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.507,29,10.0
+KC,LB,1578.0,snaps,tackles_p100,Tackles per 100 snaps,0,14.956,1,100.0
+KC,LB,1578.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.824,10,71.0
+KC,LB,1578.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.603,5,87.0
+KC,S,1815.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.658,26,19.0
+KC,S,1815.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.061,9,74.0
+KC,S,1815.0,snaps,passer_rating_allowed,Passer rating allowed,-1,97.971,20,39.0
+KC,S,1815.0,snaps,pd_per_target,Passes defended per target,1,0.105,25,23.0
+KC,S,1815.0,snaps,targets_p100,Targets per 100 snaps,0,4.187,31,3.0
+KC,S,1815.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.013,17,48.0
+LA,CB,1585.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.519,2,97.0
+LA,CB,1585.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.064,1,100.0
+LA,CB,1585.0,snaps,passer_rating_allowed,Passer rating allowed,-1,62.33,2,97.0
+LA,CB,1585.0,snaps,pd_per_target,Passes defended per target,1,0.215,1,100.0
+LA,CB,1585.0,snaps,targets_p100,Targets per 100 snaps,0,8.517,23,29.0
+LA,CB,1585.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,4.681,1,100.0
+LA,DL,1596.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.106,20,39.0
+LA,DL,1596.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.441,25,23.0
+LA,DL,1596.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.689,15,55.0
+LA,DL,1596.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.313,25,23.0
+LA,DL,1596.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.752,20,39.0
+LA,EDGE,1156.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.038,3,94.0
+LA,EDGE,1156.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.287,13,61.0
+LA,EDGE,1156.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.779,26,19.0
+LA,EDGE,1156.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.995,11,68.0
+LA,EDGE,1156.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.471,6,84.0
+LA,LB,1021.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.064,11,68.0
+LA,LB,1021.0,snaps,passer_rating_allowed,Passer rating allowed,-1,77.311,7,81.0
+LA,LB,1021.0,snaps,pressures_p100,Pressures per 100 snaps,0,1.077,7,81.0
+LA,LB,1021.0,snaps,tackles_p100,Tackles per 100 snaps,0,14.3,3,94.0
+LA,LB,1021.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.881,8,77.0
+LA,LB,1021.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.327,2,97.0
+LA,S,1891.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.693,28,13.0
+LA,S,1891.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.113,27,16.0
+LA,S,1891.0,snaps,passer_rating_allowed,Passer rating allowed,-1,99.278,21,35.0
+LA,S,1891.0,snaps,pd_per_target,Passes defended per target,1,0.218,2,97.0
+LA,S,1891.0,snaps,targets_p100,Targets per 100 snaps,0,5.341,16,52.0
+LA,S,1891.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.673,25,23.0
+LAC,CB,1697.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.633,28,13.0
+LAC,CB,1697.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.075,4,90.0
+LAC,CB,1697.0,snaps,passer_rating_allowed,Passer rating allowed,-1,100.944,26,19.0
+LAC,CB,1697.0,snaps,pd_per_target,Passes defended per target,1,0.156,12,65.0
+LAC,CB,1697.0,snaps,targets_p100,Targets per 100 snaps,0,7.543,32,0.0
+LAC,CB,1697.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.57,29,10.0
+LAC,DL,1175.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.123,23,29.0
+LAC,DL,1175.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.447,24,26.0
+LAC,DL,1175.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.936,5,87.0
+LAC,DL,1175.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.426,19,42.0
+LAC,DL,1175.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.021,10,71.0
+LAC,EDGE,1671.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.095,21,35.0
+LAC,EDGE,1671.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.334,27,16.0
+LAC,EDGE,1671.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.197,11,68.0
+LAC,EDGE,1671.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.539,27,16.0
+LAC,EDGE,1671.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.718,29,10.0
+LAC,LB,1433.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.059,8,77.0
+LAC,LB,1433.0,snaps,passer_rating_allowed,Passer rating allowed,-1,91.771,19,42.0
+LAC,LB,1433.0,snaps,pressures_p100,Pressures per 100 snaps,0,1.047,10,71.0
+LAC,LB,1433.0,snaps,tackles_p100,Tackles per 100 snaps,0,13.259,14,58.0
+LAC,LB,1433.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.488,31,3.0
+LAC,LB,1433.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.525,16,52.0
+LAC,S,1689.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.653,25,23.0
+LAC,S,1689.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.078,15,55.0
+LAC,S,1689.0,snaps,passer_rating_allowed,Passer rating allowed,-1,107.483,24,26.0
+LAC,S,1689.0,snaps,pd_per_target,Passes defended per target,1,0.112,22,32.0
+LAC,S,1689.0,snaps,targets_p100,Targets per 100 snaps,0,5.802,9,74.0
+LAC,S,1689.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.561,24,26.0
+LEAGUE,CB,58457.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.586,,
+LEAGUE,CB,58457.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.096,,
+LEAGUE,CB,58457.0,snaps,passer_rating_allowed,Passer rating allowed,-1,89.641,,
+LEAGUE,CB,58457.0,snaps,pd_per_target,Passes defended per target,1,0.141,,
+LEAGUE,CB,58457.0,snaps,targets_p100,Targets per 100 snaps,0,8.99,,
+LEAGUE,CB,58457.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.195,,
+LEAGUE,DL,44007.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.097,,
+LEAGUE,DL,44007.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.811,,
+LEAGUE,DL,44007.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.689,,
+LEAGUE,DL,44007.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.499,,
+LEAGUE,DL,44007.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.884,,
+LEAGUE,EDGE,53230.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.085,,
+LEAGUE,EDGE,53230.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.117,,
+LEAGUE,EDGE,53230.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.114,,
+LEAGUE,EDGE,53230.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.844,,
+LEAGUE,EDGE,53230.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.15,,
+LEAGUE,LB,48695.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.069,,
+LEAGUE,LB,48695.0,snaps,passer_rating_allowed,Passer rating allowed,-1,90.224,,
+LEAGUE,LB,48695.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.85,,
+LEAGUE,LB,48695.0,snaps,tackles_p100,Tackles per 100 snaps,0,12.428,,
+LEAGUE,LB,48695.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.762,,
+LEAGUE,LB,48695.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.512,,
+LEAGUE,S,52160.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.596,,
+LEAGUE,S,52160.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.082,,
+LEAGUE,S,52160.0,snaps,passer_rating_allowed,Passer rating allowed,-1,91.245,,
+LEAGUE,S,52160.0,snaps,pd_per_target,Passes defended per target,1,0.133,,
+LEAGUE,S,52160.0,snaps,targets_p100,Targets per 100 snaps,0,5.366,,
+LEAGUE,S,52160.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.058,,
+LV,CB,2238.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.603,22,32.0
+LV,CB,2238.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.089,12,65.0
+LV,CB,2238.0,snaps,passer_rating_allowed,Passer rating allowed,-1,102.717,27,16.0
+LV,CB,2238.0,snaps,pd_per_target,Passes defended per target,1,0.114,27,16.0
+LV,CB,2238.0,snaps,targets_p100,Targets per 100 snaps,0,8.222,28,13.0
+LV,CB,2238.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.065,25,23.0
+LV,DL,1603.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.107,21,35.0
+LV,DL,1603.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.622,17,48.0
+LV,DL,1603.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.499,26,19.0
+LV,DL,1603.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.312,26,19.0
+LV,DL,1603.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.499,29,10.0
+LV,EDGE,1642.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.072,13,61.0
+LV,EDGE,1642.0,snaps,pressures_p100,Pressures per 100 snaps,1,4.263,2,97.0
+LV,EDGE,1642.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.34,9,74.0
+LV,EDGE,1642.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.792,17,48.0
+LV,EDGE,1642.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.914,24,26.0
+LV,LB,1775.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.051,5,87.0
+LV,LB,1775.0,snaps,passer_rating_allowed,Passer rating allowed,-1,108.868,30,6.0
+LV,LB,1775.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.563,26,19.0
+LV,LB,1775.0,snaps,tackles_p100,Tackles per 100 snaps,0,13.521,11,68.0
+LV,LB,1775.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.014,6,84.0
+LV,LB,1775.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.679,30,6.0
+LV,S,1620.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.705,29,10.0
+LV,S,1620.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.08,16,52.0
+LV,S,1620.0,snaps,passer_rating_allowed,Passer rating allowed,-1,111.699,28,13.0
+LV,S,1620.0,snaps,pd_per_target,Passes defended per target,1,0.103,26,19.0
+LV,S,1620.0,snaps,targets_p100,Targets per 100 snaps,0,4.815,26,19.0
+LV,S,1620.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,9.897,30,6.0
+MIA,CB,1668.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.683,31,3.0
+MIA,CB,1668.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.102,23,29.0
+MIA,CB,1668.0,snaps,passer_rating_allowed,Passer rating allowed,-1,104.101,29,10.0
+MIA,CB,1668.0,snaps,pd_per_target,Passes defended per target,1,0.071,31,3.0
+MIA,CB,1668.0,snaps,targets_p100,Targets per 100 snaps,0,7.554,31,3.0
+MIA,CB,1668.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.611,30,6.0
+MIA,DL,1431.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.125,24,26.0
+MIA,DL,1431.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.328,27,16.0
+MIA,DL,1431.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.699,14,58.0
+MIA,DL,1431.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.28,27,16.0
+MIA,DL,1431.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.699,21,35.0
+MIA,EDGE,1300.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.113,27,16.0
+MIA,EDGE,1300.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.231,17,48.0
+MIA,EDGE,1300.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.231,10,71.0
+MIA,EDGE,1300.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.769,18,45.0
+MIA,EDGE,1300.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.308,11,68.0
+MIA,LB,1738.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.068,16,48.0
+MIA,LB,1738.0,snaps,passer_rating_allowed,Passer rating allowed,-1,99.535,26,19.0
+MIA,LB,1738.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.633,23,29.0
+MIA,LB,1738.0,snaps,tackles_p100,Tackles per 100 snaps,0,14.154,5,87.0
+MIA,LB,1738.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.69,19,42.0
+MIA,LB,1738.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.86,21,35.0
+MIA,S,1386.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.528,7,81.0
+MIA,S,1386.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.087,19,42.0
+MIA,S,1386.0,snaps,passer_rating_allowed,Passer rating allowed,-1,77.72,8,77.0
+MIA,S,1386.0,snaps,pd_per_target,Passes defended per target,1,0.139,12,65.0
+MIA,S,1386.0,snaps,targets_p100,Targets per 100 snaps,0,5.195,19,42.0
+MIA,S,1386.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.875,14,58.0
+MIN,CB,1459.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.558,10,71.0
+MIN,CB,1459.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.081,9,71.0
+MIN,CB,1459.0,snaps,passer_rating_allowed,Passer rating allowed,-1,45.139,1,100.0
+MIN,CB,1459.0,snaps,pd_per_target,Passes defended per target,1,0.171,5,87.0
+MIN,CB,1459.0,snaps,targets_p100,Targets per 100 snaps,0,8.842,16,52.0
+MIN,CB,1459.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.302,6,84.0
+MIN,DL,823.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.133,26,19.0
+MIN,DL,823.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.337,26,19.0
+MIN,DL,823.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.486,27,16.0
+MIN,DL,823.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.486,13,61.0
+MIN,DL,823.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.094,8,77.0
+MIN,EDGE,2251.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.08,16,52.0
+MIN,EDGE,2251.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.51,7,81.0
+MIN,EDGE,2251.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.155,14,58.0
+MIN,EDGE,2251.0,snaps,sacks_p100,Sacks per 100 snaps,1,1.111,7,81.0
+MIN,EDGE,2251.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.422,7,81.0
+MIN,LB,1433.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.08,23,29.0
+MIN,LB,1433.0,snaps,passer_rating_allowed,Passer rating allowed,-1,91.667,18,45.0
+MIN,LB,1433.0,snaps,pressures_p100,Pressures per 100 snaps,0,2.163,1,100.0
+MIN,LB,1433.0,snaps,tackles_p100,Tackles per 100 snaps,0,12.91,16,52.0
+MIN,LB,1433.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.465,1,100.0
+MIN,LB,1433.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.143,13,61.0
+MIN,S,1502.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.67,27,16.0
+MIN,S,1502.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.092,22,32.0
+MIN,S,1502.0,snaps,passer_rating_allowed,Passer rating allowed,-1,111.458,27,16.0
+MIN,S,1502.0,snaps,pd_per_target,Passes defended per target,1,0.125,19,42.0
+MIN,S,1502.0,snaps,targets_p100,Targets per 100 snaps,0,5.859,8,77.0
+MIN,S,1502.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,9.659,28,13.0
+NE,CB,1820.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.635,29,10.0
+NE,CB,1820.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.093,15,55.0
+NE,CB,1820.0,snaps,passer_rating_allowed,Passer rating allowed,-1,98.732,24,26.0
+NE,CB,1820.0,snaps,pd_per_target,Passes defended per target,1,0.132,23,29.0
+NE,CB,1820.0,snaps,targets_p100,Targets per 100 snaps,0,10.385,3,94.0
+NE,CB,1820.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.381,28,13.0
+NE,DL,1630.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.103,18,45.0
+NE,DL,1630.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.902,13,61.0
+NE,DL,1630.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.675,18,45.0
+NE,DL,1630.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.675,8,77.0
+NE,DL,1630.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.043,9,74.0
+NE,EDGE,1347.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.058,7,81.0
+NE,EDGE,1347.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.267,15,55.0
+NE,EDGE,1347.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.965,18,45.0
+NE,EDGE,1347.0,snaps,sacks_p100,Sacks per 100 snaps,1,1.076,9,74.0
+NE,EDGE,1347.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.262,12,65.0
+NE,LB,1429.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.064,12,65.0
+NE,LB,1429.0,snaps,passer_rating_allowed,Passer rating allowed,-1,91.812,20,39.0
+NE,LB,1429.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.98,11,68.0
+NE,LB,1429.0,snaps,tackles_p100,Tackles per 100 snaps,0,11.197,24,26.0
+NE,LB,1429.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.7,18,45.0
+NE,LB,1429.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.186,14,58.0
+NE,S,1551.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.558,13,61.0
+NE,S,1551.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.082,17,48.0
+NE,S,1551.0,snaps,passer_rating_allowed,Passer rating allowed,-1,87.202,14,58.0
+NE,S,1551.0,snaps,pd_per_target,Passes defended per target,1,0.143,10,71.0
+NE,S,1551.0,snaps,targets_p100,Targets per 100 snaps,0,4.965,24,26.0
+NE,S,1551.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.961,15,55.0
+NO,CB,1470.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.562,13,61.0
+NO,CB,1470.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.106,26,19.0
+NO,CB,1470.0,snaps,passer_rating_allowed,Passer rating allowed,-1,96.229,21,35.0
+NO,CB,1470.0,snaps,pd_per_target,Passes defended per target,1,0.157,11,68.0
+NO,CB,1470.0,snaps,targets_p100,Targets per 100 snaps,0,8.231,27,16.0
+NO,CB,1470.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.38,27,16.0
+NO,DL,1637.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.103,17,48.0
+NO,DL,1637.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.161,29,6.0
+NO,DL,1637.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.55,24,26.0
+NO,DL,1637.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.397,22,32.0
+NO,DL,1637.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.794,18,45.0
+NO,EDGE,1539.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.071,12,65.0
+NO,EDGE,1539.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.859,22,32.0
+NO,EDGE,1539.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.52,32,0.0
+NO,EDGE,1539.0,snaps,sacks_p100,Sacks per 100 snaps,1,1.202,3,94.0
+NO,EDGE,1539.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.17,15,55.0
+NO,LB,1453.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.068,16,48.0
+NO,LB,1453.0,snaps,passer_rating_allowed,Passer rating allowed,-1,94.041,23,29.0
+NO,LB,1453.0,snaps,pressures_p100,Pressures per 100 snaps,0,1.308,3,94.0
+NO,LB,1453.0,snaps,tackles_p100,Tackles per 100 snaps,0,14.109,6,84.0
+NO,LB,1453.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.688,20,39.0
+NO,LB,1453.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.419,28,13.0
+NO,S,2008.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.633,22,32.0
+NO,S,2008.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.116,28,13.0
+NO,S,2008.0,snaps,passer_rating_allowed,Passer rating allowed,-1,106.493,23,29.0
+NO,S,2008.0,snaps,pd_per_target,Passes defended per target,1,0.058,32,0.0
+NO,S,2008.0,snaps,targets_p100,Targets per 100 snaps,0,5.976,7,81.0
+NO,S,2008.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,8.058,19,42.0
+NYG,CB,1958.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.536,3,94.0
+NYG,CB,1958.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.135,31,3.0
+NYG,CB,1958.0,snaps,passer_rating_allowed,Passer rating allowed,-1,81.548,9,74.0
+NYG,CB,1958.0,snaps,pd_per_target,Passes defended per target,1,0.19,2,97.0
+NYG,CB,1958.0,snaps,targets_p100,Targets per 100 snaps,0,8.58,21,35.0
+NYG,CB,1958.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.976,4,90.0
+NYG,DL,1312.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.067,8,77.0
+NYG,DL,1312.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.448,23,29.0
+NYG,DL,1312.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.762,10,71.0
+NYG,DL,1312.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.419,21,35.0
+NYG,DL,1312.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.534,27,16.0
+NYG,EDGE,1684.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.11,26,19.0
+NYG,EDGE,1684.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.019,30,6.0
+NYG,EDGE,1684.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.891,22,32.0
+NYG,EDGE,1684.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.297,32,0.0
+NYG,EDGE,1684.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.356,32,0.0
+NYG,LB,1451.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.063,9,74.0
+NYG,LB,1451.0,snaps,passer_rating_allowed,Passer rating allowed,-1,97.598,25,23.0
+NYG,LB,1451.0,snaps,pressures_p100,Pressures per 100 snaps,0,1.241,4,90.0
+NYG,LB,1451.0,snaps,tackles_p100,Tackles per 100 snaps,0,13.301,13,61.0
+NYG,LB,1451.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.103,2,97.0
+NYG,LB,1451.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.776,9,74.0
+NYG,S,1458.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.522,5,87.0
+NYG,S,1458.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.15,32,0.0
+NYG,S,1458.0,snaps,passer_rating_allowed,Passer rating allowed,-1,67.889,4,90.0
+NYG,S,1458.0,snaps,pd_per_target,Passes defended per target,1,0.239,1,100.0
+NYG,S,1458.0,snaps,targets_p100,Targets per 100 snaps,0,6.31,2,97.0
+NYG,S,1458.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.533,9,74.0
+NYJ,CB,2007.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.552,8,77.0
+NYJ,CB,2007.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.081,9,71.0
+NYJ,CB,2007.0,snaps,passer_rating_allowed,Passer rating allowed,-1,93.193,19,42.0
+NYJ,CB,2007.0,snaps,pd_per_target,Passes defended per target,1,0.099,29,10.0
+NYJ,CB,2007.0,snaps,targets_p100,Targets per 100 snaps,0,8.57,22,32.0
+NYJ,CB,2007.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.401,8,77.0
+NYJ,DL,1697.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.015,1,100.0
+NYJ,DL,1697.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.473,21,35.0
+NYJ,DL,1697.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.589,22,32.0
+NYJ,DL,1697.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.442,18,45.0
+NYJ,DL,1697.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.53,28,13.0
+NYJ,EDGE,1550.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.102,23,29.0
+NYJ,EDGE,1550.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.355,11,68.0
+NYJ,EDGE,1550.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.968,17,48.0
+NYJ,EDGE,1550.0,snaps,sacks_p100,Sacks per 100 snaps,1,1.29,2,97.0
+NYJ,EDGE,1550.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.677,5,87.0
+NYJ,LB,1729.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.059,7,81.0
+NYJ,LB,1729.0,snaps,passer_rating_allowed,Passer rating allowed,-1,107.654,28,13.0
+NYJ,LB,1729.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.636,21,35.0
+NYJ,LB,1729.0,snaps,tackles_p100,Tackles per 100 snaps,0,11.163,25,23.0
+NYJ,LB,1729.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.578,28,13.0
+NYJ,LB,1729.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.076,25,23.0
+NYJ,S,1674.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.535,8,77.0
+NYJ,S,1674.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.037,2,94.0
+NYJ,S,1674.0,snaps,passer_rating_allowed,Passer rating allowed,-1,83.576,13,61.0
+NYJ,S,1674.0,snaps,pd_per_target,Passes defended per target,1,0.128,18,45.0
+NYJ,S,1674.0,snaps,targets_p100,Targets per 100 snaps,0,5.137,20,39.0
+NYJ,S,1674.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.465,7,81.0
+PHI,CB,2560.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.562,14,58.0
+PHI,CB,2560.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.101,21,35.0
+PHI,CB,2560.0,snaps,passer_rating_allowed,Passer rating allowed,-1,89.666,17,48.0
+PHI,CB,2560.0,snaps,pd_per_target,Passes defended per target,1,0.159,9,74.0
+PHI,CB,2560.0,snaps,targets_p100,Targets per 100 snaps,0,7.852,30,6.0
+PHI,CB,2560.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.791,11,68.0
+PHI,DL,1795.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.05,3,94.0
+PHI,DL,1795.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.006,10,71.0
+PHI,DL,1795.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.446,28,13.0
+PHI,DL,1795.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.641,10,71.0
+PHI,DL,1795.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.003,13,61.0
+PHI,EDGE,1545.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.12,30,6.0
+PHI,EDGE,1545.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.812,32,0.0
+PHI,EDGE,1545.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.712,30,6.0
+PHI,EDGE,1545.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.518,29,10.0
+PHI,EDGE,1545.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.777,28,13.0
+PHI,LB,1478.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.066,13,61.0
+PHI,LB,1478.0,snaps,passer_rating_allowed,Passer rating allowed,-1,83.036,10,71.0
+PHI,LB,1478.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.947,12,65.0
+PHI,LB,1478.0,snaps,tackles_p100,Tackles per 100 snaps,0,13.396,12,65.0
+PHI,LB,1478.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.015,5,87.0
+PHI,LB,1478.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.333,15,55.0
+PHI,S,1055.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.647,24,26.0
+PHI,S,1055.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.125,29,10.0
+PHI,S,1055.0,snaps,passer_rating_allowed,Passer rating allowed,-1,113.848,31,3.0
+PHI,S,1055.0,snaps,pd_per_target,Passes defended per target,1,0.098,27,16.0
+PHI,S,1055.0,snaps,targets_p100,Targets per 100 snaps,0,4.834,25,23.0
+PHI,S,1055.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,9.569,27,16.0
+PIT,CB,2132.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.552,7,81.0
+PIT,CB,2132.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.079,6,84.0
+PIT,CB,2132.0,snaps,passer_rating_allowed,Passer rating allowed,-1,87.859,13,61.0
+PIT,CB,2132.0,snaps,pd_per_target,Passes defended per target,1,0.163,7,81.0
+PIT,CB,2132.0,snaps,targets_p100,Targets per 100 snaps,0,9.522,10,71.0
+PIT,CB,2132.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.99,15,55.0
+PIT,DL,1393.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.057,5,87.0
+PIT,DL,1393.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.723,14,58.0
+PIT,DL,1393.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.79,9,74.0
+PIT,DL,1393.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.467,15,55.0
+PIT,DL,1393.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.005,12,65.0
+PIT,EDGE,1608.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.133,31,3.0
+PIT,EDGE,1608.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.488,26,19.0
+PIT,EDGE,1608.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.684,31,3.0
+PIT,EDGE,1608.0,snaps,sacks_p100,Sacks per 100 snaps,1,1.182,5,87.0
+PIT,EDGE,1608.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.866,3,94.0
+PIT,LB,1330.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.08,24,26.0
+PIT,LB,1330.0,snaps,passer_rating_allowed,Passer rating allowed,-1,68.867,1,100.0
+PIT,LB,1330.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.677,20,39.0
+PIT,LB,1330.0,snaps,tackles_p100,Tackles per 100 snaps,0,12.932,15,55.0
+PIT,LB,1330.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.053,4,90.0
+PIT,LB,1330.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.374,3,94.0
+PIT,S,1193.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.507,3,94.0
+PIT,S,1193.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.111,24,23.0
+PIT,S,1193.0,snaps,passer_rating_allowed,Passer rating allowed,-1,70.861,5,87.0
+PIT,S,1193.0,snaps,pd_per_target,Passes defended per target,1,0.067,30,6.0
+PIT,S,1193.0,snaps,targets_p100,Targets per 100 snaps,0,6.287,3,94.0
+PIT,S,1193.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.973,16,52.0
+SEA,CB,1608.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.607,25,23.0
+SEA,CB,1608.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.074,3,94.0
+SEA,CB,1608.0,snaps,passer_rating_allowed,Passer rating allowed,-1,70.478,3,94.0
+SEA,CB,1608.0,snaps,pd_per_target,Passes defended per target,1,0.081,30,6.0
+SEA,CB,1608.0,snaps,targets_p100,Targets per 100 snaps,0,8.396,24,26.0
+SEA,CB,1608.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.452,2,97.0
+SEA,DL,1520.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.095,12,65.0
+SEA,DL,1520.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.632,4,90.0
+SEA,DL,1520.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.118,3,94.0
+SEA,DL,1520.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.658,9,74.0
+SEA,DL,1520.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.316,4,90.0
+SEA,EDGE,1231.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.117,29,10.0
+SEA,EDGE,1231.0,snaps,pressures_p100,Pressures per 100 snaps,1,4.062,4,90.0
+SEA,EDGE,1231.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.625,3,94.0
+SEA,EDGE,1231.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.812,15,55.0
+SEA,EDGE,1231.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.868,2,97.0
+SEA,LB,1263.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.085,26,19.0
+SEA,LB,1263.0,snaps,passer_rating_allowed,Passer rating allowed,-1,80.09,9,74.0
+SEA,LB,1263.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.633,22,32.0
+SEA,LB,1263.0,snaps,tackles_p100,Tackles per 100 snaps,0,14.489,2,97.0
+SEA,LB,1263.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.633,25,23.0
+SEA,LB,1263.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.732,7,81.0
+SEA,S,1857.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.556,12,65.0
+SEA,S,1857.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.111,24,23.0
+SEA,S,1857.0,snaps,passer_rating_allowed,Passer rating allowed,-1,72.58,7,81.0
+SEA,S,1857.0,snaps,pd_per_target,Passes defended per target,1,0.192,4,90.0
+SEA,S,1857.0,snaps,targets_p100,Targets per 100 snaps,0,5.331,17,48.0
+SEA,S,1857.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.606,1,100.0
+SF,CB,1933.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.668,30,6.0
+SF,CB,1933.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.065,2,97.0
+SF,CB,1933.0,snaps,passer_rating_allowed,Passer rating allowed,-1,103.789,28,13.0
+SF,CB,1933.0,snaps,pd_per_target,Passes defended per target,1,0.119,25,23.0
+SF,CB,1933.0,snaps,targets_p100,Targets per 100 snaps,0,9.984,5,87.0
+SF,CB,1933.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.415,20,39.0
+SF,DL,1448.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.099,15,55.0
+SF,DL,1448.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.97,1,100.0
+SF,DL,1448.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.105,4,90.0
+SF,DL,1448.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.76,3,94.0
+SF,DL,1448.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.243,5,87.0
+SF,EDGE,1552.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.069,11,68.0
+SF,EDGE,1552.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.286,14,58.0
+SF,EDGE,1552.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.16,13,61.0
+SF,EDGE,1552.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.741,20,39.0
+SF,EDGE,1552.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.709,30,6.0
+SF,LB,1652.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.109,32,0.0
+SF,LB,1652.0,snaps,passer_rating_allowed,Passer rating allowed,-1,90.769,17,48.0
+SF,LB,1652.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.787,15,55.0
+SF,LB,1652.0,snaps,tackles_p100,Tackles per 100 snaps,0,14.286,4,90.0
+SF,LB,1652.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.726,15,55.0
+SF,LB,1652.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,5.422,4,90.0
+SF,S,1525.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.512,4,90.0
+SF,S,1525.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.053,6,84.0
+SF,S,1525.0,snaps,passer_rating_allowed,Passer rating allowed,-1,59.451,1,100.0
+SF,S,1525.0,snaps,pd_per_target,Passes defended per target,1,0.159,8,77.0
+SF,S,1525.0,snaps,targets_p100,Targets per 100 snaps,0,5.377,15,55.0
+SF,S,1525.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.451,3,94.0
+TB,CB,1725.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.585,19,42.0
+TB,CB,1725.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.138,32,0.0
+TB,CB,1725.0,snaps,passer_rating_allowed,Passer rating allowed,-1,82.173,10,71.0
+TB,CB,1725.0,snaps,pd_per_target,Passes defended per target,1,0.188,3,94.0
+TB,CB,1725.0,snaps,targets_p100,Targets per 100 snaps,0,10.203,4,90.0
+TB,CB,1725.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.835,12,65.0
+TB,DL,774.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.105,19,42.0
+TB,DL,774.0,snaps,pressures_p100,Pressures per 100 snaps,1,0.904,32,0.0
+TB,DL,774.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.646,19,42.0
+TB,DL,774.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.129,31,3.0
+TB,DL,774.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.646,25,23.0
+TB,EDGE,2187.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.104,24,26.0
+TB,EDGE,2187.0,snaps,pressures_p100,Pressures per 100 snaps,1,2.332,28,13.0
+TB,EDGE,2187.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.732,28,13.0
+TB,EDGE,2187.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.64,26,19.0
+TB,EDGE,2187.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.189,14,58.0
+TB,LB,1360.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.092,30,6.0
+TB,LB,1360.0,snaps,passer_rating_allowed,Passer rating allowed,-1,76.404,5,87.0
+TB,LB,1360.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.735,17,48.0
+TB,LB,1360.0,snaps,tackles_p100,Tackles per 100 snaps,0,11.618,22,32.0
+TB,LB,1360.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.588,27,16.0
+TB,LB,1360.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.967,24,26.0
+TB,S,1312.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.467,1,100.0
+TB,S,1312.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.05,5,87.0
+TB,S,1312.0,snaps,passer_rating_allowed,Passer rating allowed,-1,71.417,6,84.0
+TB,S,1312.0,snaps,pd_per_target,Passes defended per target,1,0.08,29,10.0
+TB,S,1312.0,snaps,targets_p100,Targets per 100 snaps,0,5.716,10,71.0
+TB,S,1312.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.773,4,90.0
+TEN,CB,2048.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.754,32,0.0
+TEN,CB,2048.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.102,24,26.0
+TEN,CB,2048.0,snaps,passer_rating_allowed,Passer rating allowed,-1,113.316,32,0.0
+TEN,CB,2048.0,snaps,pd_per_target,Passes defended per target,1,0.058,32,0.0
+TEN,CB,2048.0,snaps,targets_p100,Targets per 100 snaps,0,8.35,25,23.0
+TEN,CB,2048.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,9.62,32,0.0
+TEN,DL,1276.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.109,22,32.0
+TEN,DL,1276.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.567,19,42.0
+TEN,DL,1276.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.392,29,10.0
+TEN,DL,1276.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.313,24,26.0
+TEN,DL,1276.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.549,26,19.0
+TEN,EDGE,1805.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.106,25,23.0
+TEN,EDGE,1805.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.102,20,39.0
+TEN,EDGE,1805.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.942,19,42.0
+TEN,EDGE,1805.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.831,13,61.0
+TEN,EDGE,1805.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,1.219,13,61.0
+TEN,LB,1629.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.028,1,100.0
+TEN,LB,1629.0,snaps,passer_rating_allowed,Passer rating allowed,-1,112.332,32,0.0
+TEN,LB,1629.0,snaps,pressures_p100,Pressures per 100 snaps,0,0.552,27,16.0
+TEN,LB,1629.0,snaps,tackles_p100,Tackles per 100 snaps,0,12.646,17,48.0
+TEN,LB,1629.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.307,32,0.0
+TEN,LB,1629.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.929,31,3.0
+TEN,S,1612.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.622,21,35.0
+TEN,S,1612.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.026,1,100.0
+TEN,S,1612.0,snaps,passer_rating_allowed,Passer rating allowed,-1,80.894,11,68.0
+TEN,S,1612.0,snaps,pd_per_target,Passes defended per target,1,0.134,14,55.0
+TEN,S,1612.0,snaps,targets_p100,Targets per 100 snaps,0,5.087,21,35.0
+TEN,S,1612.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.695,11,68.0
+WAS,CB,1675.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.591,20,39.0
+WAS,CB,1675.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.079,7,81.0
+WAS,CB,1675.0,snaps,passer_rating_allowed,Passer rating allowed,-1,88.363,14,58.0
+WAS,CB,1675.0,snaps,pd_per_target,Passes defended per target,1,0.133,22,32.0
+WAS,CB,1675.0,snaps,targets_p100,Targets per 100 snaps,0,10.806,1,100.0
+WAS,CB,1675.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.674,9,74.0
+WAS,DL,1251.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.127,25,23.0
+WAS,DL,1251.0,snaps,pressures_p100,Pressures per 100 snaps,1,1.918,12,65.0
+WAS,DL,1251.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,0.56,23,29.0
+WAS,DL,1251.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.48,14,58.0
+WAS,DL,1251.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.799,17,48.0
+WAS,EDGE,1779.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.073,14,58.0
+WAS,EDGE,1779.0,snaps,pressures_p100,Pressures per 100 snaps,1,3.373,9,74.0
+WAS,EDGE,1779.0,snaps,qb_hits_p100,QB hits per 100 snaps,1,1.518,4,90.0
+WAS,EDGE,1779.0,snaps,sacks_p100,Sacks per 100 snaps,1,0.675,25,23.0
+WAS,EDGE,1779.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.787,27,16.0
+WAS,LB,1631.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.068,15,55.0
+WAS,LB,1631.0,snaps,passer_rating_allowed,Passer rating allowed,-1,90.468,16,52.0
+WAS,LB,1631.0,snaps,pressures_p100,Pressures per 100 snaps,0,1.165,5,87.0
+WAS,LB,1631.0,snaps,tackles_p100,Tackles per 100 snaps,0,12.63,18,45.0
+WAS,LB,1631.0,snaps,tfl_p100,Tackles for loss per 100 snaps,1,0.736,14,58.0
+WAS,LB,1631.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,6.699,20,39.0
+WAS,S,1629.0,snaps,completion_pct_allowed,Completion % allowed,-1,0.582,16,52.0
+WAS,S,1629.0,snaps,missed_tackle_pct,Missed tackle %,-1,0.037,2,94.0
+WAS,S,1629.0,snaps,passer_rating_allowed,Passer rating allowed,-1,82.696,12,65.0
+WAS,S,1629.0,snaps,pd_per_target,Passes defended per target,1,0.133,17,48.0
+WAS,S,1629.0,snaps,targets_p100,Targets per 100 snaps,0,6.016,6,84.0
+WAS,S,1629.0,snaps,yards_per_target_allowed,Yards per target allowed,-1,7.714,12,65.0

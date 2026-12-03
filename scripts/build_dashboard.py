@@ -53,6 +53,9 @@ QUERIES = {
     # positions (offense): individual players, and each team's position group
     "posP": "13_offense_players",
     "posG": "14_offense_position_groups",
+    # positions (defense)
+    "posPD": "15_defense_players",
+    "posGD": "16_defense_position_groups",
 }
 
 
@@ -64,7 +67,7 @@ def main():
 
     # 01 creates the `plays` view that the others read from.
     con.execute((SQL_DIR / "01_clean_plays.sql").read_text())
-    print("01_clean_plays: views `plays` and `skill_plays` created")
+    print("01_clean_plays: views `plays`, `skill_plays` and `def_players` created")
 
     data = {}
     for key, name in QUERIES.items():
