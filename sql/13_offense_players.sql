@@ -40,6 +40,13 @@ metrics(position, metric, label, direction) AS (
            ('TE', 'target_share',     'Share of team targets',     0),
            ('TE', 'adot',             'Avg. depth of target',      0)
 ),
+now AS (
+    -- Each player's CURRENT team and roster status (latest roster entry). If current_team differs
+    -- from `team`, he has left (traded or signed elsewhere); the dashboard marks those rows.
+    SELECT gsis_id, team AS current_team, status AS roster_status
+    FROM rosters WHERE gsis_id IS NOT NULL
+    QUALIFY row_number() OVER (PARTITION BY gsis_id ORDER BY week DESC NULLS LAST) = 1
+),
 team_targets AS (
     -- All targets per team (RBs included), the denominator for target share
     SELECT posteam AS team, count(*) AS team_targets
@@ -109,7 +116,8 @@ scored AS (
     JOIN thresholds q ON q.position = l.position
     WHERE l.volume >= q.show_min
 )
-SELECT team, position, player_id, player, volume, volume_label, qualified,
+SELECT team, position, player_id, player, now.current_team, now.roster_status,
+       volume, volume_label, qualified,
        metric, label, direction,
        round(value, 3) AS value,
        -- Percentile among QUALIFIED players at the same position, for the same stat.
@@ -120,4 +128,5 @@ SELECT team, position, player_id, player, volume, volume_label, qualified,
                ORDER BY CASE WHEN direction = -1 THEN -value ELSE value END))
        END AS pct
 FROM scored
+LEFT JOIN now ON now.gsis_id = scored.player_id
 ORDER BY team, position, volume DESC, player, metric;

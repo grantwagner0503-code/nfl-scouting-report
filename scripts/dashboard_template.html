@@ -86,6 +86,11 @@
   .scroll { overflow-x: auto; }
   table.pos-table td, table.pos-table th { white-space: nowrap; }
   table.pos-table tr.small td { color: #9aa5b1; }
+  /* players who have left the team (traded, signed elsewhere, released): amber, listed last */
+  table.pos-table tr.gone td { background: #fff6e5; color: #8a5300; }
+  table.pos-table tr.gone td:first-child { box-shadow: inset 3px 0 0 #e0a100; }
+  .gone-note { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 700; color: #8a5300;
+               background: #fde7b8; border-radius: 4px; padding: 0 5px; }
   @media (max-width: 900px) { .grid2, ul.take, .tiles, .tiles.two { grid-template-columns: 1fr; }
                               .pbars { grid-template-columns: minmax(0, 1.3fr) minmax(50px, 1fr) auto auto; gap: 8px 10px; }
                               .pbars .lg, .pbars .long { display: none; } }
@@ -591,8 +596,14 @@ function renderPos(side) {
   // 3) Player table: one row per player (most-used first), value + percentile chip per stat
   const players = new Map();
   rows(D[S.players], team).filter(r => r.position === pos).forEach(r => {
-    if (!players.has(r.player_id)) players.set(r.player_id,
-      {name: r.player, detail: r.detail_position, volume: r.volume, qualified: r.qualified, m: {}});
+    if (!players.has(r.player_id)) {
+      // Has he left this team? current_team is where the roster lists him now.
+      const left = r.current_team && r.current_team !== team;
+      const released = !left && (r.roster_status === "CUT" || r.roster_status === "RET");
+      const gone = left ? `now with ${D.teams[r.current_team] ? D.teams[r.current_team].name : r.current_team}`
+                 : released ? (r.roster_status === "RET" ? "retired" : "released") : "";
+      players.set(r.player_id, {name: r.player, detail: r.detail_position, volume: r.volume, qualified: r.qualified, gone, m: {}});
+    }
     players.get(r.player_id).m[r.metric] = r;
   });
   const pMetrics = PLAYER_METRICS[pos] || metrics;
@@ -600,10 +611,13 @@ function renderPos(side) {
   metrics.forEach(m => { if (g[m]) labels[m] = g[m].label; });
   players.forEach(p => Object.values(p.m).forEach(r => { labels[r.metric] = labels[r.metric] || r.label; }));
   let t = `<tr><th>Player</th><th>${any ? cap(any.volume_label) : ""}</th>${pMetrics.map(m => `<th title="${labels[m] || m}">${SHORT[m]}</th>`).join("")}</tr>`;
-  players.forEach(p => {
+  // Current players first (most-used first), then players who have left
+  const ordered = [...players.values()].sort((a, b) => (!!a.gone - !!b.gone) || b.volume - a.volume);
+  ordered.forEach(p => {
     // Show the detailed roster position when it differs from the group (e.g. an OLB in EDGE)
     const detail = p.detail && p.detail !== pos ? ` <small>${p.detail}</small>` : "";
-    t += `<tr class="${p.qualified ? "" : "small"}"><td>${p.name}${detail}${p.qualified ? "" : " <small>(small sample)</small>"}</td><td>${Math.round(p.volume)}</td>` +
+    const gone = p.gone ? `<span class="gone-note">${p.gone}</span>` : "";
+    t += `<tr class="${p.qualified ? "" : "small"} ${p.gone ? "gone" : ""}"><td>${p.name}${detail}${gone}${p.qualified ? "" : " <small>(small sample)</small>"}</td><td>${Math.round(p.volume)}</td>` +
       pMetrics.map(m => { const r = p.m[m]; if (!r) return "<td>–</td>";
         const chip = p.qualified && r.pct != null ? `<span class="chip ${tier(r.pct, r.direction)}" title="${r.pct}th percentile among qualified ${POS_NAME[pos]}">${r.pct}</span>` : "";
         return `<td>${fmtStat(m, r.value)}${chip}</td>`; }).join("") + "</tr>";
@@ -612,6 +626,7 @@ function renderPos(side) {
   id("posCap").textContent = `Badges are percentiles among qualified ${POS_NAME[pos]} league-wide (100 = best; green 70+, red 30 or lower). ` +
     (side === "def" ? `For "allowed" stats lower is better, so a high percentile means he allowed less. ` : "") +
     (pos === "OL" ? `No public data grades individual blocking, so the card above rates the line as a unit (QB and RB play affect those results too) and the table shows only what one lineman owns: playing time and penalties (fewer = higher percentile). ` : "") +
+    (ordered.some(p => p.gone) ? `Amber rows are players no longer with this team (traded, signed elsewhere or released); their numbers cover only their games here. ` : "") +
     `Qualified = ${QUALIFY[pos]}; gray rows are below that and not ranked. "Style" stats describe how a player is used, not how well he plays, so they're never colored.`;
 }
 

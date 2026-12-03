@@ -37,7 +37,7 @@ WITH metrics(position, metric, label, direction) AS (
            ('S',    'missed_tackle_pct', 'Missed tackle %',            -1)
 ),
 rates AS (
-    SELECT team, position, player_id, player, detail_position,
+    SELECT team, position, player_id, player, detail_position, current_team, roster_status,
            snaps AS volume,
            100.0 * pressures / snaps          AS pressures_p100,
            100.0 * sacks / snaps              AS sacks_p100,
@@ -74,7 +74,8 @@ scored AS (
     JOIN metrics m ON m.position = l.position AND m.metric = l.metric
     WHERE l.volume >= 50                     -- below this the player isn't listed
 )
-SELECT team, position, detail_position, player_id, player, volume, volume_label, qualified,
+SELECT team, position, detail_position, player_id, player, current_team, roster_status,
+       volume, volume_label, qualified,
        metric, label, direction,
        round(value, 3) AS value,
        CASE WHEN qualified THEN

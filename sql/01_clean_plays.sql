@@ -88,7 +88,8 @@ LEFT JOIN roster r ON t.player_id = r.gsis_id;
 CREATE OR REPLACE VIEW def_players AS
 WITH roster AS (
     -- One row per PFR id (latest roster entry)
-    SELECT pfr_id, gsis_id, full_name, depth_chart_position
+    SELECT pfr_id, gsis_id, full_name, depth_chart_position,
+           team AS current_team, status AS roster_status   -- where he is NOW (ACT, RES = injured reserve, CUT...)
     FROM rosters
     WHERE pfr_id IS NOT NULL
     QUALIFY row_number() OVER (PARTITION BY pfr_id ORDER BY week DESC NULLS LAST) = 1
@@ -135,6 +136,7 @@ pbp_credits AS (
 joined AS (
     SELECT s.team, s.pfr_player_id AS player_id,
            coalesce(r.full_name, s.snap_name) AS player,
+           r.current_team, r.roster_status,
            -- Prefer the roster's detailed position (DE, OLB, FS...); fall back to the snap-count position
            CASE WHEN r.depth_chart_position IN ('DE','DT','NT','DL','ILB','MLB','OLB','LB','CB','FS','SS','S','DB')
                 THEN r.depth_chart_position ELSE s.snap_position END AS detail_position,
@@ -176,7 +178,8 @@ WITH ids AS (
     GROUP BY pfr_id
 ),
 roster AS (
-    SELECT gsis_id, full_name, depth_chart_position
+    SELECT gsis_id, full_name, depth_chart_position,
+           team AS current_team, status AS roster_status   -- where he is NOW
     FROM rosters WHERE gsis_id IS NOT NULL
     QUALIFY row_number() OVER (PARTITION BY gsis_id ORDER BY week DESC NULLS LAST) = 1
 ),
@@ -207,6 +210,7 @@ penalties AS (
 SELECT l.team, l.pfr_player_id AS player_id,
        coalesce(r.full_name, l.snap_name) AS player,
        coalesce(r.depth_chart_position, l.snap_position) AS detail_position,   -- T, G or C
+       r.current_team, r.roster_status,
        l.snaps, t.team_snaps,
        coalesce(p.penalties, 0) AS penalties, coalesce(p.holds, 0) AS holds,
        coalesce(p.false_starts, 0) AS false_starts

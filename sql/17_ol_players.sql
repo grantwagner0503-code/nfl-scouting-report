@@ -13,7 +13,7 @@ WITH metrics(metric, label, direction) AS (
            ('snap_share',        'Share of team snaps',         0)    -- playing time: style, not judged
 ),
 rates AS (
-    SELECT team, 'OL' AS position, detail_position, player_id, player,
+    SELECT team, 'OL' AS position, detail_position, player_id, player, current_team, roster_status,
            snaps AS volume,
            100.0 * penalties    / snaps AS penalties_p100,
            100.0 * holds        / snaps AS holds_p100,
@@ -31,7 +31,8 @@ scored AS (
     FROM long l JOIN metrics m USING (metric)
     WHERE l.volume >= 50
 )
-SELECT team, position, detail_position, player_id, player, volume, volume_label, qualified,
+SELECT team, position, detail_position, player_id, player, current_team, roster_status,
+       volume, volume_label, qualified,
        metric, label, direction,
        round(value, 3) AS value,
        -- Lower is better for penalties, so rank on -value. Many linemen tie at 0 penalties;
