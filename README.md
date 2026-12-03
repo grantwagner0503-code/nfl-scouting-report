@@ -2,7 +2,7 @@
 
 An interactive scouting report (offense and defense tabs) for any NFL team, built from 2026 regular-season play-by-play data. Pick a team from the dropdown and see its run/pass tendencies, passing and running direction, red-zone and 4th-down behavior, and efficiency, all compared with the league average. The **Defense** tab flips the view: what opponents call against the team, where they throw and run, how well it works, red-zone and 4th-down results, EPA allowed, sacks and takeaways. The page opens on the Tennessee Titans.
 
-The project is a SQL showcase. All the analysis lives in plain, commented `.sql` files (one per metric); Python only loads the data, runs those files and writes the output. Data comes from [nflverse](https://github.com/nflverse/nflverse-data) and is stored in DuckDB, a local file-based database that needs no server.
+The project is a SQL showcase. All the analysis lives in plain, commented `.sql` files (one per metric); Python only loads the data, runs those files and writes the output. Data comes from [nflverse](https://github.com/nflverse/nflverse-data) (play-by-play and rosters) and is stored in DuckDB, a local file-based database that needs no server.
 
 ## Run it
 
@@ -20,7 +20,7 @@ Charts use Chart.js from a CDN, so you need an internet connection the first tim
 
 | Path | What it does |
 |---|---|
-| `sql/01_clean_plays.sql` | Builds the `plays` view: real run/pass plays, no kneels/spikes, with `is_neutral` and `is_dropback` flags. **Run this first**; the others read from it. |
+| `sql/01_clean_plays.sql` | Builds the `plays` view (real run/pass plays, no kneels/spikes, with `is_neutral` and `is_dropback` flags) and the `skill_plays` view (one row per QB dropback, designed carry and target, tagged with the player's roster position). **Run this first**; the others read from it. |
 | `sql/02_down_distance_tendencies.sql` | Pass rate by down and distance (neutral situations). |
 | `sql/03_pass_direction_depth.sql` | Short/deep x left/middle/right passing, and run direction: share and EPA. |
 | `sql/04_red_zone.sql` | Pass rate, EPA and success rate inside the 20. |
@@ -32,6 +32,8 @@ Charts use Chart.js from a CDN, so you need an internet connection the first tim
 | `sql/10_def_red_zone.sql` | Defense: red-zone EPA and success rate allowed. |
 | `sql/11_def_fourth_down.sql` | Defense: how often opponents go for it on 4th down, and their conversion rate. |
 | `sql/12_def_efficiency_vs_league.sql` | Defense: EPA/success allowed (pass, run, overall), sack and takeaway rates, with league ranks. |
+| `sql/13_offense_players.sql` | Every QB, RB, WR and TE: stats plus a percentile vs. qualified players at his position. |
+| `sql/14_offense_position_groups.sql` | Each team's QB/RB/WR/TE group vs. the other 31 teams: value, rank and percentile. |
 | `output/csv/` | Every query's result as CSV, ready to import into Tableau. |
 
 Each result includes a `LEAGUE` row computed with the same logic as the team rows, so comparisons are like-for-like.
@@ -56,6 +58,9 @@ Notes:
 - **Success rate:** share of plays with positive EPA.
 - **Neutral situation:** the game is still competitive (win probability between 20% and 80%) and it isn't the end of a half (more than 120 seconds left), so play-calling reflects real tendencies rather than garbage time.
 - **EPA / success rate allowed (defense):** the same measures, but for the plays an opponent ran against the defense. Lower is better, and rank 1 of 32 is the best defense.
+- **Percentile (position breakdown):** the share of qualified players (or teams) at the same position that this one beats; 100 = best. Players qualify at 100+ dropbacks (QB), 60+ carries (RB), 30+ targets (WR) or 20+ targets (TE).
+- **CPOE (completion % over expected):** how much more often a QB completes passes than expected given how hard each throw was.
+- **aDOT (average depth of target):** how far past the line of scrimmage passes travel. It describes a style (short vs. deep), not quality.
 - **Pass rate (dropback):** share of plays where the QB dropped back to pass, including sacks and scrambles. nflverse labels scrambles as runs, but they began as pass plays. Counting only `play_type = 'pass'` gives 54.5% league-wide in neutral situations, while dropbacks give 57.4%, which sits inside the expected 55–62% range.
 
 ## Notes and caveats
