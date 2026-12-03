@@ -88,7 +88,7 @@ The project is **built and working**. The spec above is the original brief; wher
 ## What exists
 - Full pipeline: `scripts/load_data.py` (downloads latest nflverse data into DuckDB) then `scripts/build_dashboard.py` (runs the SQL, writes CSVs, builds `output/dashboard.html`).
 - **Offense and Defense tabs** in the dashboard, driven by SQL files `02`-`06` (offense) and `08`-`12` (defense). `07_team_summary.sql` supplies the header (record, games, plays). Run direction lives inside `03_pass_direction_depth.sql`.
-- `.github/workflows/update-dashboard.yml` rebuilds and publishes to GitHub Pages every Tuesday (not yet run on GitHub; needs the one-time setup in the README).
+- **Live site:** https://grantwagner0503-code.github.io/nfl-scouting-report/ (repo `grantwagner0503-code/nfl-scouting-report`, public). `.github/workflows/update-dashboard.yml` rebuilds and publishes it every Tuesday 12:00 UTC and on every push to `main`. First run passed 2026-12-02. Package versions are pinned in `requirements.txt`.
 - README has definitions, run steps, and "What I'd tell the coaching staff" for the Titans.
 
 ## Decisions already made (don't re-litigate)
@@ -108,8 +108,10 @@ open output/dashboard.html
 `data/` and `.venv/` are git-ignored and are not in the zip you were sent; the commands above recreate them.
 
 ## Known gaps / ideas
-- The Chart.js charts were never viewed in the author's preview (no network there); open the dashboard in a normal browser and check every section on both tabs.
-- Not built: a Tableau version (the CSVs in `output/csv/` are ready for it), Pages setup/first workflow run.
+- Charts verified on the live site 2026-12-02: all 13 draw on both tabs, team switching works, no console errors. (A local `file://` preview has no network, so Chart.js won't load there.)
+- Switching teams doesn't update the URL hash (only switching tabs does), so a copied link opens the last tab's team. See `setTab` / the `teamSelect` change handler in `dashboard_template.html`.
+- Workflow actions target Node 20 (GitHub warns it's deprecated; still runs). Bump action versions when newer majors are out.
+- Not built: a Tableau version (the CSVs in `output/csv/` are ready for it).
 
 ## Working style
 Keep tutoring mode: explain each step in 1-2 sentences, comment every SQL query, and end by suggesting one or two things to change. Keep SQL in `.sql` files, not Python strings.
