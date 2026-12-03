@@ -109,8 +109,8 @@ open output/dashboard.html
 
 ## Known gaps / ideas
 - Charts verified on the live site 2026-12-02: all 13 draw on both tabs, team switching works, no console errors. (A local `file://` preview has no network, so Chart.js won't load there.)
-- Switching teams doesn't update the URL hash (only switching tabs does), so a copied link opens the last tab's team. See `setTab` / the `teamSelect` change handler in `dashboard_template.html`.
-- Workflow actions target Node 20 (GitHub warns it's deprecated; still runs). Bump action versions when newer majors are out.
+- Shareable links: the address is `#TEAM-tab` (e.g. `#KC-def`, case-insensitive), updated on every team/tab switch and read on load; unknown values fall back to Titans/Offense.
+- Workflow uses Node 24 action versions (checkout v7, setup-python v7 on Python 3.12, configure-pages v6, upload-pages-artifact v5, deploy-pages v5).
 - Not built: a Tableau version (the CSVs in `output/csv/` are ready for it).
 
 ## Working style

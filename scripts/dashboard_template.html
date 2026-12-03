@@ -487,12 +487,17 @@ const sel = $("teamSelect");
 Object.keys(D.teams).sort((a, b) => D.teams[a].name.localeCompare(D.teams[b].name)).forEach(k => {
   const o = document.createElement("option"); o.value = k; o.textContent = D.teams[k].name; sel.appendChild(o);
 });
+// Shareable links: the address ends in "#TEAM-tab" (e.g. #KC-def). Read it on load so a
+// copied link opens the same team and tab; anything unrecognised falls back to the defaults.
+const [hashTeam = "", hashTab] = decodeURIComponent(location.hash.slice(1)).split("-");
+if (D.teams[hashTeam.toUpperCase()]) team = hashTeam.toUpperCase();   // #kc-def works too
 sel.value = team;
-sel.addEventListener("change", () => { team = sel.value; render(); });
+// setTab (not just render) so the address updates to the new team too
+sel.addEventListener("change", () => { team = sel.value; setTab(tab); });
 $("btnOff").addEventListener("click", () => setTab("off"));
 $("btnDef").addEventListener("click", () => setTab("def"));
 $("footer").textContent = `Data: nflverse play-by-play, ${D.season} regular season through Week ${D.lastWeek}.`;
-render();
+setTab(hashTab === "def" ? "def" : "off");
 </script>
 </body>
 </html>
