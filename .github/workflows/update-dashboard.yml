@@ -1,0 +1,60 @@
+# Rebuilds the dashboard from the latest nflverse data and publishes it to GitHub Pages.
+# Runs: every Tuesday (after Monday Night Football), on every push to main, and on demand
+# (Actions tab -> "Update dashboard" -> Run workflow).
+name: Update dashboard
+
+on:
+  schedule:
+    - cron: "0 12 * * 2"      # Tuesdays 12:00 UTC (GitHub cron is always UTC)
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one publish at a time; a newer run replaces a queued one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # If the download or any SQL fails, the job stops here and the live site stays on the last good version.
+      - name: Download latest data and load DuckDB
+        run: python scripts/load_data.py
+
+      - name: Run SQL and build dashboard
+        run: python scripts/build_dashboard.py
+
+      - name: Prepare site folder
+        run: cp output/dashboard.html output/index.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: output
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

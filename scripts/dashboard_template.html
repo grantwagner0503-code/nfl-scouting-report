@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFL Offensive Scouting Report</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy: #0c2340;
+    --accent: #4b92db;          /* swapped to the selected team's color by JS */
+    --league: #aab4c0;
+    --bg: #f2f4f7;
+    --card: #ffffff;
+    --ink: #1b2430;
+    --muted: #5f6b7a;
+    --line: #e1e5ea;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  header { background: var(--navy); color: #fff; border-bottom: 5px solid var(--accent); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 26px 0 22px; flex-wrap: wrap; }
+  .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #9fb3c8; margin-bottom: 4px; }
+  h1 { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -.01em; }
+  .meta { margin-top: 6px; color: #c9d6e3; font-size: 14px; }
+  .meta b { color: #fff; }
+  label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #9fb3c8; display: block; margin-bottom: 4px; }
+  select { font: inherit; padding: 9px 12px; border-radius: 6px; border: 1px solid #36506e; background: #14315a; color: #fff; min-width: 240px; }
+  main { padding: 24px 0 8px; }
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px 18px; margin-bottom: 20px; }
+  h2 { margin: 0 0 2px; font-size: 17px; }
+  h2 .num { color: var(--accent); margin-right: 6px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .caption { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .chart-box { position: relative; height: 270px; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  ul.take { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  ul.take li { border-left: 4px solid var(--accent); background: #f7f9fb; padding: 10px 14px; border-radius: 0 6px 6px 0; }
+  ul.take .tag { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .tile { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .tile .k { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .tile .v { font-size: 30px; font-weight: 700; color: var(--accent); }
+  .tile .l { font-size: 13px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  tr.lg td { color: var(--muted); }
+  .rank { font-weight: 700; }
+  .good { color: #1a7f4b; } .bad { color: #b3342b; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 0 32px; }
+  [hidden] { display: none !important; }
+  .tabs { display: flex; gap: 4px; margin: 20px 0 0; border-bottom: 2px solid var(--line); }
+  .tab { font: inherit; font-weight: 600; padding: 10px 22px; background: none; border: 0; border-bottom: 3px solid transparent;
+         margin-bottom: -2px; color: var(--muted); cursor: pointer; }
+  .tab.on { color: var(--ink); border-bottom-color: var(--accent); }
+  .tab:hover { color: var(--ink); }
+  .tiles.two { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 900px) { .grid2, ul.take, .tiles, .tiles.two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="head-row">
+  <div>
+    <div class="eyebrow" id="eyebrow">Scouting report</div>
+    <h1 id="teamName"></h1>
+    <div class="meta" id="teamMeta"></div>
+  </div>
+  <div><label for="teamSelect">Select team</label><select id="teamSelect"></select></div>
+</div></div></header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab on" id="btnOff" role="tab">Offense</button>
+    <button class="tab" id="btnDef" role="tab">Defense</button>
+  </div>
+  <div style="height:20px"></div>
+<div id="tab-off">
+  <section class="card">
+    <h2><span class="num">1</span>Key takeaways</h2>
+    <p class="sub">Auto-generated from the biggest gaps between this team and the league (minimum sample sizes applied).</p>
+    <ul class="take" id="takeaways"></ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>Run/pass by down &amp; distance</h2>
+    <p class="sub">Pass rate (dropbacks) in neutral situations: competitive game, more than 2 minutes left in the half.</p>
+    <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
+    <div class="chart-box"><canvas id="chDD"></canvas></div>
+    <p class="caption">Taller bars mean the team throws more in that spot; compare each pair to see where they break from the league. Hover for play counts — small samples are noisy.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>Pass direction &amp; depth</h2>
+    <p class="sub">Short vs. deep throws to each side of the field (all situations; sacks and throwaways without a target excluded).</p>
+    <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
+    <div class="grid2">
+      <div><div class="chart-box"><canvas id="chPDshare"></canvas></div><p class="caption">Share of the team's passes thrown to each zone.</p></div>
+      <div><div class="chart-box"><canvas id="chPDepa"></canvas></div><p class="caption">EPA per attempt by zone; above zero means the throws added points.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span>Run direction</h2>
+    <p class="sub">Designed runs only (QB scrambles excluded), all situations.</p>
+    <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
+    <div class="grid2">
+      <div><div class="chart-box"><canvas id="chRDshare"></canvas></div><p class="caption">Share of carries by direction.</p></div>
+      <div><div class="chart-box"><canvas id="chRDepa"></canvas></div><p class="caption">EPA per carry by direction; most runs sit below zero league-wide.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">5</span>Red zone</h2>
+    <p class="sub">All plays from the opponent's 20-yard line in.</p>
+    <div class="tiles" id="rzTiles"></div>
+    <p class="caption" id="rzCap"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">6</span>4th down</h2>
+    <p class="sub">Share of 4th-down snaps where the offense went for it instead of punting or kicking a field goal.</p>
+    <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
+    <div class="chart-box" style="height:240px"><canvas id="chFD"></canvas></div>
+    <p class="caption">A higher bar means a more aggressive team; hover for the number of 4th-down snaps behind each bar.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">7</span>Efficiency vs. league</h2>
+    <p class="sub">All situations. Rank is out of 32 teams (1 = best). Passes = dropbacks, including sacks and scrambles.</p>
+    <table id="effTable"></table>
+    <p class="caption">EPA per play is points added on average; success rate is the share of plays with positive EPA.</p>
+  </section>
+</div><!-- /tab-off -->
+
+<div id="tab-def" hidden>
+  <section class="card">
+    <h2><span class="num">1</span>Key takeaways</h2>
+    <p class="sub">Auto-generated from the biggest gaps between this defense and the league. For EPA and success rate allowed, lower is better.</p>
+    <ul class="take" id="takeawaysD"></ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>What opponents call against them: down &amp; distance</h2>
+    <p class="sub">Opponent pass rate (dropbacks) in neutral situations.</p>
+    <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
+    <div class="chart-box"><canvas id="chDdD"></canvas></div>
+    <p class="caption">A taller bar means opponents choose to throw against this defense in that spot; a gap from the league can mean they fear the run defense or see a pass-defense weakness.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>Pass defense: where opponents throw</h2>
+    <p class="sub">Share of opponent passes by depth and side, and the EPA the defense allowed on them (all situations).</p>
+    <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
+    <div class="grid2">
+      <div><div class="chart-box"><canvas id="chPDshareD"></canvas></div><p class="caption">Share of opponent passes thrown to each zone.</p></div>
+      <div><div class="chart-box"><canvas id="chPDepaD"></canvas></div><p class="caption">EPA allowed per attempt by zone; lower is better for the defense.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span>Run defense: where opponents run</h2>
+    <p class="sub">Designed runs only (QB scrambles excluded), all situations.</p>
+    <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
+    <div class="grid2">
+      <div><div class="chart-box"><canvas id="chRDshareD"></canvas></div><p class="caption">Share of opponent carries by direction.</p></div>
+      <div><div class="chart-box"><canvas id="chRDepaD"></canvas></div><p class="caption">EPA allowed per carry by direction; lower is better for the defense.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">5</span>Red zone defense</h2>
+    <p class="sub">All opponent plays from the 20-yard line in.</p>
+    <div class="tiles" id="rzTilesD"></div>
+    <p class="caption" id="rzCapD"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">6</span>4th down defense</h2>
+    <p class="sub">How often opponents go for it on 4th down against this defense, and how often they convert.</p>
+    <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
+    <div class="grid2">
+      <div><div class="chart-box" style="height:240px"><canvas id="chFDgo"></canvas></div><p class="caption">Share of 4th-down snaps where the opponent went for it; high means they trust their chances against this defense.</p></div>
+      <div><div class="chart-box" style="height:240px"><canvas id="chFDconv"></canvas></div><p class="caption">Conversion rate allowed on those attempts; lower is better. Attempt counts are small, so check n in the tooltip.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">7</span>Efficiency vs. league</h2>
+    <p class="sub">EPA and success rate allowed, all situations. Rank is out of 32 (1 = best defense).</p>
+    <table id="effTableD"></table>
+    <div class="tiles two" id="tilesD" style="margin-top:16px"></div>
+    <p class="caption">EPA allowed is points the offense gained per play against this defense; success rate allowed is the share of opponent plays with positive EPA.</p>
+  </section>
+</div><!-- /tab-def -->
+</main>
+<footer id="footer"></footer>
+
+<script>
+const D = /*__DATA__*/null;
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const pct = (x, d = 0) => x == null ? "–" : (x * 100).toFixed(d) + "%";
+const sgn = x => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(2);
+// 1 -> "1st", 2 -> "2nd", 11 -> "11th", 22 -> "22nd"
+const ord = n => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+const SPLIT = {pass: "Passes", run: "Runs"};
+const DOWN = {1: "1st", 2: "2nd", 3: "3rd"};
+const BUCKETS = ["short (1-3)", "medium (4-6)", "long (7+)"];
+const BUCKET_WORD = {"short (1-3)": "short", "medium (4-6)": "medium", "long (7+)": "long", "10": "10", "other": "other"};
+// Down & distance chart: 1st down is almost always 1st & 10, so it gets "10" vs "other" (see sql/02).
+const DD_BUCKETS = {1: ["10", "other"], 2: BUCKETS, 3: BUCKETS};
+const SIDES = ["left", "middle", "right"];
+const cap = s => s[0].toUpperCase() + s.slice(1);
+// MIN sample sizes before a takeaway may cite a number
+const MIN = {dd: 25, fd: 12, rz: 40, dir: 25};
+
+const charts = {};
+function bar(id, labels, teamVals, leagueVals, fmt, extra = {}) {
+  const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+  const league = getComputedStyle(document.documentElement).getPropertyValue("--league").trim();
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart($(id), {
+    type: "bar",
+    data: { labels, datasets: [
+      { label: D.teams[team].name, data: teamVals, backgroundColor: accent, borderRadius: 3 },
+      { label: "League", data: leagueVals, backgroundColor: league, borderRadius: 3 }]},
+    options: { maintainAspectRatio: false, animation: false,
+      plugins: { legend: { display: false },
+        tooltip: { callbacks: { label: c => {
+          const n = extra.counts ? extra.counts[c.datasetIndex][c.dataIndex] : null;
+          return `${c.dataset.label}: ${fmt(c.parsed.y)}` + (n != null ? `  (n=${n})` : ""); } } } },
+      scales: { y: { ticks: { callback: v => fmt(v) }, grid: { color: "#eef1f4" } , ...(extra.y || {}) },
+                x: { grid: { display: false } } } }
+  });
+}
+
+// ---------- data lookups ----------
+let team = D.defaultTeam;
+const rows = (arr, t) => arr.filter(r => r.team === t);
+function ddMap(t) { const m = {}; rows(D.dd, t).forEach(r => m[r.down + "|" + r.distance] = r); return m; }
+
+// ---------- takeaways ----------
+function takeaways() {
+  const cands = [];  // {cat, score (points of gap), text}
+  // Run/pass tendencies
+  const tm = ddMap(team), lm = ddMap("LEAGUE");
+  for (const k in tm) {
+    const r = tm[k], l = lm[k];
+    if (!l || r.plays < MIN.dd) continue;
+    const side = r.pass_rate >= 0.5 ? "pass" : "run";
+    const tv = side === "pass" ? r.pass_rate : 1 - r.pass_rate;
+    const lv = side === "pass" ? l.pass_rate : 1 - l.pass_rate;
+    const gap = Math.abs(r.pass_rate - l.pass_rate) * 100;
+    cands.push({cat: "Tendency", score: gap, text:
+      `${side === "pass" ? "Pass" : "Run"} on ${DOWN[r.down]} &amp; ${BUCKET_WORD[r.distance]} ${pct(tv)} of the time (league: ${pct(lv)}).`});
+  }
+  // 4th down
+  const fm = {}; rows(D.fd, "LEAGUE").forEach(r => fm[r.distance] = r);
+  rows(D.fd, team).forEach(r => {
+    const l = fm[r.distance]; if (!l || r.snaps < MIN.fd) return;
+    cands.push({cat: "4th down", score: Math.abs(r.go_rate - l.go_rate) * 100, text:
+      `Go for it on 4th &amp; ${BUCKET_WORD[r.distance]} ${pct(r.go_rate)} of the time (league: ${pct(l.go_rate)}).`});
+  });
+  // Red zone
+  const rz = rows(D.rz, team)[0], rzl = rows(D.rz, "LEAGUE")[0];
+  if (rz && rz.plays >= MIN.rz)
+    cands.push({cat: "Red zone", score: Math.abs(rz.pass_rate - rzl.pass_rate) * 100, text:
+      `Pass on ${pct(rz.pass_rate)} of red-zone plays (league: ${pct(rzl.pass_rate)}).`});
+  // Efficiency ranks: rank 1 or 32 => score ~23, middle ranks score ~0
+  rows(D.eff, team).forEach(r => {
+    cands.push({cat: "Efficiency", score: Math.abs(r.epa_rank - 16.5) * 1.5, text:
+      `${cap(r.split)} offense ranks ${ord(r.epa_rank)} of 32 in EPA per play (${sgn(r.epa_per_play)}).`});
+  });
+  // Direction tendencies
+  const dl = {}; rows(D.pd, "LEAGUE").forEach(r => dl[r.kind + r.depth + r.direction] = r);
+  rows(D.pd, team).forEach(r => {
+    const l = dl[r.kind + r.depth + r.direction]; if (!l || r.attempts < MIN.dir) return;
+    const what = r.kind === "pass" ? `${r.depth} passes to the ${r.direction}` : `runs to the ${r.direction}`;
+    cands.push({cat: "Direction", score: Math.abs(r.share - l.share) * 100, text:
+      `${pct(r.share)} of ${r.kind === "pass" ? "passes are" : "carries are"} ${r.kind === "pass" ? r.depth + " to the " + r.direction : "to the " + r.direction} (league: ${pct(l.share)}).`});
+  });
+  // Best candidate per category, then the top 4 overall => variety instead of four 3rd-down bullets
+  const best = {};
+  cands.forEach(c => { if (!best[c.cat] || c.score > best[c.cat].score) best[c.cat] = c; });
+  const top = Object.values(best).sort((a, b) => b.score - a.score).slice(0, 4);
+  $("takeaways").innerHTML = top.map(c => `<li><span class="tag">${c.cat}</span>${c.text}</li>`).join("");
+}
+
+// ---------- sections ----------
+function renderDD() {
+  const tm = ddMap(team), lm = ddMap("LEAGUE");
+  const keys = [], labels = [];
+  [1, 2, 3].forEach(d => DD_BUCKETS[d].forEach(b => { keys.push(d + "|" + b); labels.push(`${DOWN[d]} & ${BUCKET_WORD[b]}`); }));
+  bar("chDD", labels, keys.map(k => tm[k] ? tm[k].pass_rate : null), keys.map(k => lm[k] ? lm[k].pass_rate : null),
+      v => pct(v), { y: { min: 0, max: 1 }, counts: [keys.map(k => tm[k] ? tm[k].plays : 0), keys.map(k => lm[k] ? lm[k].plays : 0)] });
+}
+function dirData(kind, depth) {
+  const get = t => { const m = {}; rows(D.pd, t).filter(r => r.kind === kind && (depth == null || r.depth === depth)).forEach(r => m[(r.depth || "") + r.direction] = r); return m; };
+  return [get(team), get("LEAGUE")];
+}
+function renderPD() {
+  const [t, l] = dirData("pass");
+  const keys = [], labels = [];
+  ["short", "deep"].forEach(dp => SIDES.forEach(s => { keys.push(dp + s); labels.push(`${cap(dp)} ${s}`); }));
+  const counts = [keys.map(k => t[k] ? t[k].attempts : 0), keys.map(k => l[k] ? l[k].attempts : 0)];
+  bar("chPDshare", labels, keys.map(k => t[k] ? t[k].share : 0), keys.map(k => l[k] ? l[k].share : 0), v => pct(v), { counts });
+  bar("chPDepa", labels, keys.map(k => t[k] ? t[k].epa_per_play : null), keys.map(k => l[k] ? l[k].epa_per_play : null), v => v.toFixed(2), { counts });
+}
+function renderRD() {
+  const [t, l] = dirData("run");
+  const keys = SIDES.map(s => s), labels = SIDES.map(cap);
+  const counts = [keys.map(k => t[k] ? t[k].attempts : 0), keys.map(k => l[k] ? l[k].attempts : 0)];
+  bar("chRDshare", labels, keys.map(k => t[k] ? t[k].share : 0), keys.map(k => l[k] ? l[k].share : 0), v => pct(v), { counts });
+  bar("chRDepa", labels, keys.map(k => t[k] ? t[k].epa_per_play : null), keys.map(k => l[k] ? l[k].epa_per_play : null), v => v.toFixed(2), { counts });
+}
+function renderRZ() {
+  const r = rows(D.rz, team)[0], l = rows(D.rz, "LEAGUE")[0];
+  const tile = (k, v, lv, fmt) => `<div class="tile"><div class="k">${k}</div><div class="v">${fmt(v)}</div><div class="l">League: ${fmt(lv)}</div></div>`;
+  $("rzTiles").innerHTML = tile("Pass rate", r.pass_rate, l.pass_rate, v => pct(v)) +
+    tile("EPA per play", r.epa_per_play, l.epa_per_play, v => sgn(v)) + tile("Success rate", r.success_rate, l.success_rate, v => pct(v, 1));
+  $("rzCap").textContent = `Based on ${r.plays} red-zone plays; the sample is small, so treat gaps with caution.`;
+}
+function renderFD() {
+  const t = {}, l = {};
+  rows(D.fd, team).forEach(r => t[r.distance] = r); rows(D.fd, "LEAGUE").forEach(r => l[r.distance] = r);
+  bar("chFD", BUCKETS.map(b => cap(BUCKET_WORD[b]) + " " + b.match(/\(.*\)/)[0]),
+      BUCKETS.map(b => t[b] ? t[b].go_rate : null), BUCKETS.map(b => l[b] ? l[b].go_rate : null), v => pct(v),
+      { y: { min: 0 }, counts: [BUCKETS.map(b => t[b] ? t[b].snaps : 0), BUCKETS.map(b => l[b] ? l[b].snaps : 0)] });
+}
+function renderEff() {
+  const T = {}, L = {};
+  rows(D.eff, team).forEach(r => T[r.split] = r); rows(D.eff, "LEAGUE").forEach(r => L[r.split] = r);
+  const cls = rk => rk <= 10 ? "good" : rk >= 23 ? "bad" : "";
+  let h = `<tr><th></th><th>Plays</th><th>EPA / play</th><th>EPA rank</th><th>Success rate</th><th>Success rank</th></tr>`;
+  ["pass", "run"].forEach(s => {
+    const r = T[s], l = L[s]; if (!r) return;
+    h += `<tr><td>${SPLIT[s]} — ${D.teams[team].name}</td><td>${r.plays}</td><td>${sgn(r.epa_per_play)}</td>` +
+         `<td class="rank ${cls(r.epa_rank)}">${r.epa_rank} / 32</td><td>${pct(r.success_rate, 1)}</td><td class="rank ${cls(r.success_rank)}">${r.success_rank} / 32</td></tr>` +
+         `<tr class="lg"><td>${SPLIT[s]} — League average</td><td>${l.plays}</td><td>${sgn(l.epa_per_play)}</td><td></td><td>${pct(l.success_rate, 1)}</td><td></td></tr>`;
+  });
+  $("effTable").innerHTML = h;
+}
+
+// ---------- DEFENSE ----------
+const mapBy = (arr, t, keyFn) => { const m = {}; rows(arr, t).forEach(r => m[keyFn(r)] = r); return m; };
+
+function takeawaysDef() {
+  const cands = [];
+  // Opponent tendencies by down & distance
+  const tm = mapBy(D.ddD, team, r => r.down + "|" + r.distance), lm = mapBy(D.ddD, "LEAGUE", r => r.down + "|" + r.distance);
+  for (const k in tm) {
+    const r = tm[k], l = lm[k]; if (!l || r.plays < MIN.dd) continue;
+    cands.push({cat: "Opponent tendency", score: Math.abs(r.pass_rate_faced - l.pass_rate_faced) * 100, text:
+      `Opponents pass ${pct(r.pass_rate_faced)} of the time on ${DOWN[r.down]} &amp; ${BUCKET_WORD[r.distance]} against them (league: ${pct(l.pass_rate_faced)}).`});
+  }
+  // Efficiency ranks (pass defense / run defense)
+  rows(D.effD, team).filter(r => r.split !== "overall").forEach(r => {
+    cands.push({cat: "Efficiency", score: Math.abs(r.epa_rank - 16.5) * 1.5, text:
+      `${cap(r.split)} defense ranks ${ord(r.epa_rank)} of 32 in EPA allowed per play (${sgn(r.epa_allowed)}).`});
+  });
+  // Pass rush and takeaways
+  const ef = mapBy(D.effD, team, r => r.split);
+  if (ef.pass) cands.push({cat: "Pass rush &amp; takeaways", score: Math.abs(ef.pass.sack_rank - 16.5) * 1.5, text:
+      `Sacks on ${pct(ef.pass.sack_rate, 1)} of dropbacks, ${ord(ef.pass.sack_rank)} of 32 (league: ${pct(mapBy(D.effD, "LEAGUE", r => r.split).pass.sack_rate, 1)}).`});
+  if (ef.overall) cands.push({cat: "Pass rush &amp; takeaways", score: Math.abs(ef.overall.takeaway_rank - 16.5) * 1.5, text:
+      `Takeaways on ${pct(ef.overall.takeaway_rate, 1)} of plays, ${ord(ef.overall.takeaway_rank)} of 32 (league: ${pct(mapBy(D.effD, "LEAGUE", r => r.split).overall.takeaway_rate, 1)}).`});
+  // Red zone (EPA gap x100 so it is on a similar scale to percentage-point gaps)
+  const rz = rows(D.rzD, team)[0], rzl = rows(D.rzD, "LEAGUE")[0];
+  if (rz && rz.plays >= MIN.rz) cands.push({cat: "Red zone", score: Math.abs(rz.epa_allowed - rzl.epa_allowed) * 100, text:
+      `Allow ${sgn(rz.epa_allowed)} EPA per play in the red zone (league: ${sgn(rzl.epa_allowed)}).`});
+  // 4th-down conversions allowed, all distances combined
+  const sum = (arr, f) => arr.reduce((a, r) => a + (r[f] || 0), 0);
+  const ft = rows(D.fdD, team), fl = rows(D.fdD, "LEAGUE");
+  const att = sum(ft, "went_for_it");
+  if (att >= 10) {
+    const tr = sum(ft, "converted") / att, lr = sum(fl, "converted") / sum(fl, "went_for_it");
+    cands.push({cat: "4th down", score: Math.abs(tr - lr) * 100, text:
+      `Opponents convert ${pct(tr)} of 4th-down tries against them (league: ${pct(lr)}, ${att} attempts).`});
+  }
+  // Where opponents throw/run
+  const dl = {}; rows(D.pdD, "LEAGUE").forEach(r => dl[r.kind + r.depth + r.direction] = r);
+  rows(D.pdD, team).forEach(r => {
+    const l = dl[r.kind + r.depth + r.direction]; if (!l || r.attempts < MIN.dir) return;
+    cands.push({cat: "Direction", score: Math.abs(r.share - l.share) * 100, text:
+      `${pct(r.share)} of opponent ${r.kind === "pass" ? "passes are " + r.depth + " to the " + r.direction : "carries go to the " + r.direction} (league: ${pct(l.share)}).`});
+  });
+  const best = {};
+  cands.forEach(c => { if (!best[c.cat] || c.score > best[c.cat].score) best[c.cat] = c; });
+  const top = Object.values(best).sort((a, b) => b.score - a.score).slice(0, 4);
+  $("takeawaysD").innerHTML = top.map(c => `<li><span class="tag">${c.cat}</span>${c.text}</li>`).join("");
+}
+
+function renderDDD() {
+  const tm = mapBy(D.ddD, team, r => r.down + "|" + r.distance), lm = mapBy(D.ddD, "LEAGUE", r => r.down + "|" + r.distance);
+  const keys = [], labels = [];
+  [1, 2, 3].forEach(d => DD_BUCKETS[d].forEach(b => { keys.push(d + "|" + b); labels.push(`${DOWN[d]} & ${BUCKET_WORD[b]}`); }));
+  bar("chDdD", labels, keys.map(k => tm[k] ? tm[k].pass_rate_faced : null), keys.map(k => lm[k] ? lm[k].pass_rate_faced : null),
+      v => pct(v), { y: { min: 0, max: 1 }, counts: [keys.map(k => tm[k] ? tm[k].plays : 0), keys.map(k => lm[k] ? lm[k].plays : 0)] });
+}
+function dirDataD(kind) {
+  const get = t => { const m = {}; rows(D.pdD, t).filter(r => r.kind === kind).forEach(r => m[(r.depth || "") + r.direction] = r); return m; };
+  return [get(team), get("LEAGUE")];
+}
+function renderPDD() {
+  const [t, l] = dirDataD("pass"), keys = [], labels = [];
+  ["short", "deep"].forEach(dp => SIDES.forEach(s => { keys.push(dp + s); labels.push(`${cap(dp)} ${s}`); }));
+  const counts = [keys.map(k => t[k] ? t[k].attempts : 0), keys.map(k => l[k] ? l[k].attempts : 0)];
+  bar("chPDshareD", labels, keys.map(k => t[k] ? t[k].share : 0), keys.map(k => l[k] ? l[k].share : 0), v => pct(v), { counts });
+  bar("chPDepaD", labels, keys.map(k => t[k] ? t[k].epa_per_play : null), keys.map(k => l[k] ? l[k].epa_per_play : null), v => v.toFixed(2), { counts });
+}
+function renderRDD() {
+  const [t, l] = dirDataD("run"), labels = SIDES.map(cap);
+  const counts = [SIDES.map(k => t[k] ? t[k].attempts : 0), SIDES.map(k => l[k] ? l[k].attempts : 0)];
+  bar("chRDshareD", labels, SIDES.map(k => t[k] ? t[k].share : 0), SIDES.map(k => l[k] ? l[k].share : 0), v => pct(v), { counts });
+  bar("chRDepaD", labels, SIDES.map(k => t[k] ? t[k].epa_per_play : null), SIDES.map(k => l[k] ? l[k].epa_per_play : null), v => v.toFixed(2), { counts });
+}
+function renderRZD() {
+  const r = rows(D.rzD, team)[0], l = rows(D.rzD, "LEAGUE")[0];
+  const tile = (k, v, lv, fmt) => `<div class="tile"><div class="k">${k}</div><div class="v">${fmt(v)}</div><div class="l">League: ${fmt(lv)}</div></div>`;
+  $("rzTilesD").innerHTML = tile("Opponent pass rate", r.pass_rate_faced, l.pass_rate_faced, v => pct(v)) +
+    tile("EPA allowed / play", r.epa_allowed, l.epa_allowed, v => sgn(v)) + tile("Success rate allowed", r.success_allowed, l.success_allowed, v => pct(v, 1));
+  $("rzCapD").textContent = `Based on ${r.plays} opponent red-zone plays; the sample is small, so treat gaps with caution. For EPA and success allowed, lower is better.`;
+}
+function renderFDD() {
+  const t = mapBy(D.fdD, team, r => r.distance), l = mapBy(D.fdD, "LEAGUE", r => r.distance);
+  const labels = BUCKETS.map(b => cap(BUCKET_WORD[b]) + " " + b.match(/\(.*\)/)[0]);
+  bar("chFDgo", labels, BUCKETS.map(b => t[b] ? t[b].go_rate_faced : null), BUCKETS.map(b => l[b] ? l[b].go_rate_faced : null), v => pct(v),
+      { y: { min: 0 }, counts: [BUCKETS.map(b => t[b] ? t[b].snaps : 0), BUCKETS.map(b => l[b] ? l[b].snaps : 0)] });
+  // conv_rate_allowed is null where the opponent never went for it: the chart leaves a gap and the tooltip shows n=0 attempts
+  bar("chFDconv", labels, BUCKETS.map(b => t[b] ? t[b].conv_rate_allowed : null), BUCKETS.map(b => l[b] ? l[b].conv_rate_allowed : null), v => pct(v),
+      { y: { min: 0, max: 1 }, counts: [BUCKETS.map(b => t[b] ? t[b].went_for_it : 0), BUCKETS.map(b => l[b] ? l[b].went_for_it : 0)] });
+}
+function renderEffD() {
+  const T = mapBy(D.effD, team, r => r.split), L = mapBy(D.effD, "LEAGUE", r => r.split);
+  const cls = rk => rk <= 10 ? "good" : rk >= 23 ? "bad" : "";
+  const NAME = {pass: "Pass defense", run: "Run defense", overall: "Overall"};
+  let h = `<tr><th></th><th>Plays</th><th>EPA allowed / play</th><th>EPA rank</th><th>Success allowed</th><th>Success rank</th></tr>`;
+  ["pass", "run", "overall"].forEach(s => {
+    const r = T[s], l = L[s]; if (!r) return;
+    h += `<tr><td>${NAME[s]} — ${D.teams[team].name}</td><td>${r.plays}</td><td>${sgn(r.epa_allowed)}</td>` +
+         `<td class="rank ${cls(r.epa_rank)}">${r.epa_rank} / 32</td><td>${pct(r.success_allowed, 1)}</td><td class="rank ${cls(r.success_rank)}">${r.success_rank} / 32</td></tr>` +
+         `<tr class="lg"><td>${NAME[s]} — League average</td><td>${l.plays}</td><td>${sgn(l.epa_allowed)}</td><td></td><td>${pct(l.success_allowed, 1)}</td><td></td></tr>`;
+  });
+  $("effTableD").innerHTML = h;
+  // Sack rate is only meaningful on dropbacks, so it uses the 'pass' row; takeaways use 'overall'
+  const tile = (k, v, lv, rk) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="l">League: ${lv} · Rank <span class="rank ${cls(rk)}">${rk} / 32</span></div></div>`;
+  $("tilesD").innerHTML = tile("Sack rate (per dropback)", pct(T.pass.sack_rate, 1), pct(L.pass.sack_rate, 1), T.pass.sack_rank) +
+    tile("Takeaways per play (INT + fumbles)", pct(T.overall.takeaway_rate, 1), pct(L.overall.takeaway_rate, 1), T.overall.takeaway_rank);
+}
+
+// ---------- tabs ----------
+let tab = "off";
+function setTab(t) {
+  tab = t;
+  $("tab-off").hidden = t !== "off"; $("tab-def").hidden = t !== "def";
+  $("btnOff").classList.toggle("on", t === "off"); $("btnDef").classList.toggle("on", t === "def");
+  try { history.replaceState(null, "", "#" + team + "-" + t); } catch (e) {}
+  render();   // charts are drawn only for the visible tab (a chart in a hidden tab has no size)
+}
+
+// ---------- main render ----------
+function render() {
+  const info = D.teams[team], s = rows(D.summary, team)[0];
+  document.documentElement.style.setProperty("--accent", info.color);
+  $("teamName").textContent = info.name;
+  const rec = `${s.wins}-${s.losses}` + (s.ties ? `-${s.ties}` : "");
+  // Offense tab counts the team's own plays; Defense tab counts the plays it faced.
+  const nPlays = tab === "off" ? s.plays : rows(D.effD, team).find(r => r.split === "overall").plays;
+  $("teamMeta").innerHTML = `Record <b>${rec}</b> · <b>${s.games}</b> games · <b>${nPlays.toLocaleString()}</b> ${tab === "off" ? "offensive plays" : "defensive plays faced"} in sample`;
+  document.querySelectorAll(".legend i.t").forEach(i => i.style.background = info.color);
+  document.querySelectorAll(".legend .tn").forEach(n => n.textContent = info.name);
+  document.title = info.name + " — " + (tab === "off" ? "Offensive" : "Defensive") + " Scouting Report";
+  $("eyebrow").textContent = (tab === "off" ? "Offensive" : "Defensive") + " scouting report · " + D.season + " regular season";
+  if (tab === "off") { takeaways(); renderDD(); renderPD(); renderRD(); renderRZ(); renderFD(); renderEff(); }
+  else { takeawaysDef(); renderDDD(); renderPDD(); renderRDD(); renderRZD(); renderFDD(); renderEffD(); }
+}
+
+// ---------- init ----------
+const sel = $("teamSelect");
+Object.keys(D.teams).sort((a, b) => D.teams[a].name.localeCompare(D.teams[b].name)).forEach(k => {
+  const o = document.createElement("option"); o.value = k; o.textContent = D.teams[k].name; sel.appendChild(o);
+});
+sel.value = team;
+sel.addEventListener("change", () => { team = sel.value; render(); });
+$("btnOff").addEventListener("click", () => setTab("off"));
+$("btnDef").addEventListener("click", () => setTab("def"));
+$("footer").textContent = `Data: nflverse play-by-play, ${D.season} regular season through Week ${D.lastWeek}.`;
+render();
+</script>
+</body>
+</html>
