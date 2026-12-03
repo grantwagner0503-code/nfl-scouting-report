@@ -162,3 +162,56 @@ SELECT *,
             WHEN detail_position IN ('FS','SS','S')              THEN 'S'
        END AS position                                   -- NULL for 'DB' or offensive players on defense
 FROM joined;
+
+
+-- ol_players: one row per OFFENSIVE LINEMAN per team: snaps, share of the team's snaps, penalties.
+-- No public data grades individual blocking, so penalties are the one stat we can pin on a lineman.
+-- Bridge: snap counts use PFR ids, play-by-play penalties use GSIS ids. The 2026 roster has no PFR id
+-- for linemen, so the nflverse `players` master table maps PFR id -> GSIS id instead.
+-- Used by 17_ol_players.sql and 18_ol_group.sql.
+CREATE OR REPLACE VIEW ol_players AS
+WITH ids AS (
+    SELECT pfr_id, any_value(gsis_id) AS gsis_id
+    FROM players WHERE pfr_id IS NOT NULL AND gsis_id IS NOT NULL
+    GROUP BY pfr_id
+),
+roster AS (
+    SELECT gsis_id, full_name, depth_chart_position
+    FROM rosters WHERE gsis_id IS NOT NULL
+    QUALIFY row_number() OVER (PARTITION BY gsis_id ORDER BY week DESC NULLS LAST) = 1
+),
+linemen AS (
+    SELECT team, pfr_player_id, any_value(player) AS snap_name, any_value(position) AS snap_position,
+           sum(offense_snaps) AS snaps
+    FROM snap_counts
+    WHERE game_type = 'REG' AND position IN ('T', 'G', 'C', 'OL') AND offense_snaps > 0
+    GROUP BY team, pfr_player_id
+),
+team_snaps AS (
+    -- A team's offensive snaps = in each game, the most snaps anyone played (someone plays every snap)
+    SELECT team, sum(game_snaps) AS team_snaps
+    FROM (SELECT team, game_id, max(offense_snaps) AS game_snaps
+          FROM snap_counts WHERE game_type = 'REG' GROUP BY team, game_id)
+    GROUP BY team
+),
+penalties AS (
+    -- Every flag on a player, counted for the team he plays for
+    SELECT penalty_team AS team, penalty_player_id AS gsis_id,
+           count(*)                                                AS penalties,
+           count(*) FILTER (WHERE penalty_type = 'Offensive Holding') AS holds,
+           count(*) FILTER (WHERE penalty_type = 'False Start')       AS false_starts
+    FROM pbp
+    WHERE season_type = 'REG' AND penalty = 1 AND penalty_player_id IS NOT NULL
+    GROUP BY penalty_team, penalty_player_id
+)
+SELECT l.team, l.pfr_player_id AS player_id,
+       coalesce(r.full_name, l.snap_name) AS player,
+       coalesce(r.depth_chart_position, l.snap_position) AS detail_position,   -- T, G or C
+       l.snaps, t.team_snaps,
+       coalesce(p.penalties, 0) AS penalties, coalesce(p.holds, 0) AS holds,
+       coalesce(p.false_starts, 0) AS false_starts
+FROM linemen l
+JOIN team_snaps t      ON t.team = l.team
+LEFT JOIN ids i        ON i.pfr_id = l.pfr_player_id
+LEFT JOIN roster r     ON r.gsis_id = i.gsis_id
+LEFT JOIN penalties p  ON p.gsis_id = i.gsis_id AND p.team = l.team;

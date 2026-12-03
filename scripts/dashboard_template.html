@@ -115,7 +115,19 @@
   </section>
 
   <section class="card">
-    <h2><span class="num">2</span>Run/pass by down &amp; distance</h2>
+    <h2><span class="num">2</span>Position breakdown</h2>
+    <p class="sub">Each position group against the same position on the other 31 teams, then every player against his position league-wide. All situations.</p>
+    <div class="pos-btns" id="posBtns" role="tablist"></div>
+    <h3 class="pos-h" id="posHead"></h3>
+    <div class="pbars" id="posBars"></div>
+    <ul class="take sw" id="posSW"></ul>
+    <h3 class="pos-h">Players</h3>
+    <div class="scroll"><table id="posTable" class="pos-table"></table></div>
+    <p class="caption" id="posCap"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>Run/pass by down &amp; distance</h2>
     <p class="sub">Pass rate (dropbacks) in neutral situations: competitive game, more than 2 minutes left in the half.</p>
     <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
     <div class="chart-box"><canvas id="chDD"></canvas></div>
@@ -123,7 +135,7 @@
   </section>
 
   <section class="card">
-    <h2><span class="num">3</span>Pass direction &amp; depth</h2>
+    <h2><span class="num">4</span>Pass direction &amp; depth</h2>
     <p class="sub">Short vs. deep throws to each side of the field (all situations; sacks and throwaways without a target excluded).</p>
     <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
     <div class="grid2">
@@ -133,7 +145,7 @@
   </section>
 
   <section class="card">
-    <h2><span class="num">4</span>Run direction</h2>
+    <h2><span class="num">5</span>Run direction</h2>
     <p class="sub">Designed runs only (QB scrambles excluded), all situations.</p>
     <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
     <div class="grid2">
@@ -143,14 +155,14 @@
   </section>
 
   <section class="card">
-    <h2><span class="num">5</span>Red zone</h2>
+    <h2><span class="num">6</span>Red zone</h2>
     <p class="sub">All plays from the opponent's 20-yard line in.</p>
     <div class="tiles" id="rzTiles"></div>
     <p class="caption" id="rzCap"></p>
   </section>
 
   <section class="card">
-    <h2><span class="num">6</span>4th down</h2>
+    <h2><span class="num">7</span>4th down</h2>
     <p class="sub">Share of 4th-down snaps where the offense went for it instead of punting or kicking a field goal.</p>
     <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
     <div class="chart-box" style="height:240px"><canvas id="chFD"></canvas></div>
@@ -158,22 +170,10 @@
   </section>
 
   <section class="card">
-    <h2><span class="num">7</span>Efficiency vs. league</h2>
+    <h2><span class="num">8</span>Efficiency vs. league</h2>
     <p class="sub">All situations. Rank is out of 32 teams (1 = best). Passes = dropbacks, including sacks and scrambles.</p>
     <table id="effTable"></table>
     <p class="caption">EPA per play is points added on average; success rate is the share of plays with positive EPA.</p>
-  </section>
-
-  <section class="card">
-    <h2><span class="num">8</span>Position breakdown</h2>
-    <p class="sub">Each position group against the same position on the other 31 teams, then every player against his position league-wide. All situations.</p>
-    <div class="pos-btns" id="posBtns" role="tablist"></div>
-    <h3 class="pos-h" id="posHead"></h3>
-    <div class="pbars" id="posBars"></div>
-    <ul class="take sw" id="posSW"></ul>
-    <h3 class="pos-h">Players</h3>
-    <div class="scroll"><table id="posTable" class="pos-table"></table></div>
-    <p class="caption" id="posCap"></p>
   </section>
 </div><!-- /tab-off -->
 
@@ -185,7 +185,19 @@
   </section>
 
   <section class="card">
-    <h2><span class="num">2</span>What opponents call against them: down &amp; distance</h2>
+    <h2><span class="num">2</span>Position breakdown</h2>
+    <p class="sub">Each defensive position group against the same group on the other 31 teams, then every defender against his position league-wide. EDGE = defensive ends plus outside linebackers who rush the passer more than they cover.</p>
+    <div class="pos-btns" id="posBtnsD" role="tablist"></div>
+    <h3 class="pos-h" id="posHeadD"></h3>
+    <div class="pbars" id="posBarsD"></div>
+    <ul class="take sw" id="posSWD"></ul>
+    <h3 class="pos-h">Players</h3>
+    <div class="scroll"><table id="posTableD" class="pos-table"></table></div>
+    <p class="caption" id="posCapD"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>What opponents call against them: down &amp; distance</h2>
     <p class="sub">Opponent pass rate (dropbacks) in neutral situations.</p>
     <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
     <div class="chart-box"><canvas id="chDdD"></canvas></div>
@@ -193,7 +205,7 @@
   </section>
 
   <section class="card">
-    <h2><span class="num">3</span>Pass defense: where opponents throw</h2>
+    <h2><span class="num">4</span>Pass defense: where opponents throw</h2>
     <p class="sub">Share of opponent passes by depth and side, and the EPA the defense allowed on them (all situations).</p>
     <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
     <div class="grid2">
@@ -203,7 +215,7 @@
   </section>
 
   <section class="card">
-    <h2><span class="num">4</span>Run defense: where opponents run</h2>
+    <h2><span class="num">5</span>Run defense: where opponents run</h2>
     <p class="sub">Designed runs only (QB scrambles excluded), all situations.</p>
     <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
     <div class="grid2">
@@ -213,14 +225,14 @@
   </section>
 
   <section class="card">
-    <h2><span class="num">5</span>Red zone defense</h2>
+    <h2><span class="num">6</span>Red zone defense</h2>
     <p class="sub">All opponent plays from the 20-yard line in.</p>
     <div class="tiles" id="rzTilesD"></div>
     <p class="caption" id="rzCapD"></p>
   </section>
 
   <section class="card">
-    <h2><span class="num">6</span>4th down defense</h2>
+    <h2><span class="num">7</span>4th down defense</h2>
     <p class="sub">How often opponents go for it on 4th down against this defense, and how often they convert.</p>
     <div class="legend"><span><i class="t"></i><span class="tn"></span></span><span><i style="background:var(--league)"></i>League</span></div>
     <div class="grid2">
@@ -230,23 +242,11 @@
   </section>
 
   <section class="card">
-    <h2><span class="num">7</span>Efficiency vs. league</h2>
+    <h2><span class="num">8</span>Efficiency vs. league</h2>
     <p class="sub">EPA and success rate allowed, all situations. Rank is out of 32 (1 = best defense).</p>
     <table id="effTableD"></table>
     <div class="tiles two" id="tilesD" style="margin-top:16px"></div>
     <p class="caption">EPA allowed is points the offense gained per play against this defense; success rate allowed is the share of opponent plays with positive EPA.</p>
-  </section>
-
-  <section class="card">
-    <h2><span class="num">8</span>Position breakdown</h2>
-    <p class="sub">Each defensive position group against the same group on the other 31 teams, then every defender against his position league-wide. EDGE = defensive ends plus outside linebackers who rush the passer more than they cover.</p>
-    <div class="pos-btns" id="posBtnsD" role="tablist"></div>
-    <h3 class="pos-h" id="posHeadD"></h3>
-    <div class="pbars" id="posBarsD"></div>
-    <ul class="take sw" id="posSWD"></ul>
-    <h3 class="pos-h">Players</h3>
-    <div class="scroll"><table id="posTableD" class="pos-table"></table></div>
-    <p class="caption" id="posCapD"></p>
   </section>
 </div><!-- /tab-def -->
 </main>
@@ -509,10 +509,10 @@ function renderEffD() {
 // ---------- position breakdown: Offense (sql/13, 14) and Defense (sql/15, 16) ----------
 // One set of code serves both tabs; POS_SIDES says which data, buttons and page elements each tab uses.
 const POS_SIDES = {
-  off: {players: "posP",  groups: "posG",  list: ["QB", "RB", "WR", "TE"],        ids: "",  current: "QB"},
+  off: {players: "posP",  groups: "posG",  list: ["QB", "RB", "WR", "TE", "OL"],  ids: "",  current: "QB"},
   def: {players: "posPD", groups: "posGD", list: ["DL", "EDGE", "LB", "CB", "S"], ids: "D", current: "DL"},
 };
-const POS_NAME = {QB: "quarterbacks", RB: "running backs", WR: "wide receivers", TE: "tight ends",
+const POS_NAME = {QB: "quarterbacks", RB: "running backs", WR: "wide receivers", TE: "tight ends", OL: "offensive line",
   DL: "interior linemen", EDGE: "edge rushers", LB: "linebackers", CB: "cornerbacks", S: "safeties"};
 // Stats shown for each position, in display order (same names as the SQL "metric" column)
 const PASS_RUSH = ["pressures_p100", "sacks_p100", "qb_hits_p100", "tfl_p100", "missed_tackle_pct"];
@@ -525,7 +525,10 @@ const POS_METRICS = {
   DL: PASS_RUSH, EDGE: PASS_RUSH,
   LB: ["tfl_p100", "missed_tackle_pct", "yards_per_target_allowed", "passer_rating_allowed", "tackles_p100", "pressures_p100"],
   CB: COVERAGE, S: COVERAGE,
+  OL: ["pressure_rate_allowed", "sack_rate_allowed", "ybc_per_carry", "stuff_rate", "penalties_p100", "top5_snap_share"],
 };
+// Where the player table shows different stats than the group card (OL: blocking is only measurable as a unit)
+const PLAYER_METRICS = {OL: ["penalties_p100", "holds_p100", "false_starts_p100", "snap_share"]};
 // Short column headers for the player table (the full name shows on hover)
 const SHORT = {epa_per_play: "EPA/play", success_rate: "Success", cpoe: "CPOE", sack_rate: "Sack %", int_rate: "INT %",
   adot: "aDOT", yards_per_carry: "Yds/carry", explosive_rate: "10+ yd runs", stuff_rate: "Stuffed",
@@ -533,11 +536,13 @@ const SHORT = {epa_per_play: "EPA/play", success_rate: "Success", cpoe: "CPOE", 
   pressures_p100: "Press/100", sacks_p100: "Sacks/100", qb_hits_p100: "Hits/100", tfl_p100: "TFL/100",
   tackles_p100: "Tkl/100", targets_p100: "Tgt/100", missed_tackle_pct: "Miss tkl %",
   completion_pct_allowed: "Comp % alw", yards_per_target_allowed: "Yds/tgt alw", passer_rating_allowed: "Rating alw",
-  pd_per_target: "PD/tgt"};
-const QUALIFY = {QB: "100+ dropbacks", RB: "60+ carries", WR: "30+ targets", TE: "20+ targets",
+  pd_per_target: "PD/tgt", penalties_p100: "Pen/100", holds_p100: "Holds/100", false_starts_p100: "False st/100",
+  snap_share: "Snap %"};
+const QUALIFY = {QB: "100+ dropbacks", RB: "60+ carries", WR: "30+ targets", TE: "20+ targets", OL: "250+ snaps",
   DL: "250+ snaps", EDGE: "250+ snaps", LB: "250+ snaps", CB: "250+ snaps", S: "250+ snaps"};
 const RATES = new Set(["success_rate", "sack_rate", "int_rate", "catch_rate", "explosive_rate", "stuff_rate", "target_share",
-  "missed_tackle_pct", "completion_pct_allowed", "pd_per_target"]);
+  "missed_tackle_pct", "completion_pct_allowed", "pd_per_target",
+  "pressure_rate_allowed", "sack_rate_allowed", "snap_share", "top5_snap_share"]);
 function fmtStat(metric, v) {
   if (v == null) return "–";
   if (metric === "epa_per_play") return sgn(v);
@@ -590,19 +595,23 @@ function renderPos(side) {
       {name: r.player, detail: r.detail_position, volume: r.volume, qualified: r.qualified, m: {}});
     players.get(r.player_id).m[r.metric] = r;
   });
-  const labels = Object.fromEntries(metrics.map(m => [m, g[m] ? g[m].label : m]));
-  let t = `<tr><th>Player</th><th>${any ? cap(any.volume_label) : ""}</th>${metrics.map(m => `<th title="${labels[m]}">${SHORT[m]}</th>`).join("")}</tr>`;
+  const pMetrics = PLAYER_METRICS[pos] || metrics;
+  const labels = {};   // full stat names for the header tooltips, from the group or player rows
+  metrics.forEach(m => { if (g[m]) labels[m] = g[m].label; });
+  players.forEach(p => Object.values(p.m).forEach(r => { labels[r.metric] = labels[r.metric] || r.label; }));
+  let t = `<tr><th>Player</th><th>${any ? cap(any.volume_label) : ""}</th>${pMetrics.map(m => `<th title="${labels[m] || m}">${SHORT[m]}</th>`).join("")}</tr>`;
   players.forEach(p => {
     // Show the detailed roster position when it differs from the group (e.g. an OLB in EDGE)
     const detail = p.detail && p.detail !== pos ? ` <small>${p.detail}</small>` : "";
     t += `<tr class="${p.qualified ? "" : "small"}"><td>${p.name}${detail}${p.qualified ? "" : " <small>(small sample)</small>"}</td><td>${Math.round(p.volume)}</td>` +
-      metrics.map(m => { const r = p.m[m]; if (!r) return "<td>–</td>";
+      pMetrics.map(m => { const r = p.m[m]; if (!r) return "<td>–</td>";
         const chip = p.qualified && r.pct != null ? `<span class="chip ${tier(r.pct, r.direction)}" title="${r.pct}th percentile among qualified ${POS_NAME[pos]}">${r.pct}</span>` : "";
         return `<td>${fmtStat(m, r.value)}${chip}</td>`; }).join("") + "</tr>";
   });
   id("posTable").innerHTML = players.size ? t : `<tr><td>No ${POS_NAME[pos]} with enough playing time yet.</td></tr>`;
   id("posCap").textContent = `Badges are percentiles among qualified ${POS_NAME[pos]} league-wide (100 = best; green 70+, red 30 or lower). ` +
     (side === "def" ? `For "allowed" stats lower is better, so a high percentile means he allowed less. ` : "") +
+    (pos === "OL" ? `No public data grades individual blocking, so the card above rates the line as a unit (QB and RB play affect those results too) and the table shows only what one lineman owns: playing time and penalties (fewer = higher percentile). ` : "") +
     `Qualified = ${QUALIFY[pos]}; gray rows are below that and not ranked. "Style" stats describe how a player is used, not how well he plays, so they're never colored.`;
 }
 
@@ -645,7 +654,9 @@ if (D.teams[hashTeam.toUpperCase()]) team = hashTeam.toUpperCase();   // #kc-def
 sel.value = team;
 // setTab (not just render) so the address updates to the new team too
 sel.addEventListener("change", () => { team = sel.value; setTab(tab); });
-// Position buttons in section 8 of each tab
+// The offensive line comes from its own queries (sql/17, 18) with the same columns; merge it into the offense data
+D.posP = D.posP.concat(D.olP); D.posG = D.posG.concat(D.olG);
+// Position buttons in section 2 of each tab
 for (const [side, S] of Object.entries(POS_SIDES)) {
   $("posBtns" + S.ids).innerHTML = S.list.map(p => `<button data-pos="${p}" role="tab">${p}</button>`).join("");
   $("posBtns" + S.ids).querySelectorAll("button").forEach(b =>

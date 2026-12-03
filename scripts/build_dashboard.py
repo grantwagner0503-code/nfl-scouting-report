@@ -56,6 +56,9 @@ QUERIES = {
     # positions (defense)
     "posPD": "15_defense_players",
     "posGD": "16_defense_position_groups",
+    # offensive line (same columns as 13/14; the page merges them into the offense positions)
+    "olP": "17_ol_players",
+    "olG": "18_ol_group",
 }
 
 
@@ -67,7 +70,7 @@ def main():
 
     # 01 creates the `plays` view that the others read from.
     con.execute((SQL_DIR / "01_clean_plays.sql").read_text())
-    print("01_clean_plays: views `plays`, `skill_plays` and `def_players` created")
+    print("01_clean_plays: views `plays`, `skill_plays`, `def_players` and `ol_players` created")
 
     data = {}
     for key, name in QUERIES.items():

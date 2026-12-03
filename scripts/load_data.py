@@ -25,6 +25,11 @@ SOURCES = {
     "rosters": f"rosters/roster_{SEASON}.parquet",      # one row per player: position, team, ids
     "snap_counts": f"snap_counts/snap_counts_{SEASON}.parquet",     # one row per player per game: snaps played
     "pfr_def": f"pfr_advstats/advstats_week_def_{SEASON}.parquet",  # Pro Football Reference: pressures, coverage...
+    "pfr_pass": f"pfr_advstats/advstats_week_pass_{SEASON}.parquet",  # PFR, per QB per game: times pressured/sacked
+    "pfr_rush": f"pfr_advstats/advstats_week_rush_{SEASON}.parquet",  # PFR, per rusher per game: yards before contact
+    # Master ID map (every player, all seasons). Bridges PFR ids <-> play-by-play (GSIS) ids where the
+    # season roster is missing them (e.g. 2026 rosters have no PFR id for offensive linemen).
+    "players": "players/players.parquet",
 }
 
 

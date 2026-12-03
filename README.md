@@ -2,7 +2,7 @@
 
 An interactive scouting report (offense and defense tabs) for any NFL team, built from 2026 regular-season play-by-play data. Pick a team from the dropdown and see its run/pass tendencies, passing and running direction, red-zone and 4th-down behavior, and efficiency, all compared with the league average. The **Defense** tab flips the view: what opponents call against the team, where they throw and run, how well it works, red-zone and 4th-down results, EPA allowed, sacks and takeaways. The page opens on the Tennessee Titans.
 
-The project is a SQL showcase. All the analysis lives in plain, commented `.sql` files (one per metric); Python only loads the data, runs those files and writes the output. Data comes from [nflverse](https://github.com/nflverse/nflverse-data) (play-by-play, rosters, snap counts, and Pro Football Reference's advanced defensive stats) and is stored in DuckDB, a local file-based database that needs no server.
+The project is a SQL showcase. All the analysis lives in plain, commented `.sql` files (one per metric); Python only loads the data, runs those files and writes the output. Data comes from [nflverse](https://github.com/nflverse/nflverse-data) (play-by-play, rosters, the players ID table, snap counts, and Pro Football Reference's advanced passing, rushing and defensive stats) and is stored in DuckDB, a local file-based database that needs no server.
 
 ## Run it
 
@@ -20,7 +20,7 @@ Charts use Chart.js from a CDN, so you need an internet connection the first tim
 
 | Path | What it does |
 |---|---|
-| `sql/01_clean_plays.sql` | Builds the `plays` view (real run/pass plays, no kneels/spikes, with `is_neutral` and `is_dropback` flags) and the `skill_plays` view (one row per QB dropback, designed carry and target, tagged with the player's roster position), and the `def_players` view (one row per defender per team: snaps, Pro Football Reference charting and play-by-play credits, joined through the roster). **Run this first**; the others read from it. |
+| `sql/01_clean_plays.sql` | Builds the `plays` view (real run/pass plays, no kneels/spikes, with `is_neutral` and `is_dropback` flags) and the `skill_plays` view (one row per QB dropback, designed carry and target, tagged with the player's roster position), the `def_players` view (one row per defender per team: snaps, Pro Football Reference charting and play-by-play credits, joined through the roster), and the `ol_players` view (one row per offensive lineman: snaps and penalties). **Run this first**; the others read from it. |
 | `sql/02_down_distance_tendencies.sql` | Pass rate by down and distance (neutral situations). |
 | `sql/03_pass_direction_depth.sql` | Short/deep x left/middle/right passing, and run direction: share and EPA. |
 | `sql/04_red_zone.sql` | Pass rate, EPA and success rate inside the 20. |
@@ -36,6 +36,8 @@ Charts use Chart.js from a CDN, so you need an internet connection the first tim
 | `sql/14_offense_position_groups.sql` | Each team's QB/RB/WR/TE group vs. the other 31 teams: value, rank and percentile. |
 | `sql/15_defense_players.sql` | Every defender (DL, EDGE, LB, CB, S): pass rush, tackling and coverage stats plus a percentile vs. qualified players in his group. |
 | `sql/16_defense_position_groups.sql` | Each team's defensive position groups vs. the other 31 teams: value, rank and percentile. |
+| `sql/17_ol_players.sql` | Offensive linemen: snaps, snap share and penalties per 100 snaps, with percentiles (the only individual OL stats public data supports). |
+| `sql/18_ol_group.sql` | Each offensive line as a unit: pressure and sack rate allowed, yards before contact, stuffed runs, OL penalties, starting-five continuity. |
 | `output/csv/` | Every query's result as CSV, ready to import into Tableau. |
 
 Each result includes a `LEAGUE` row computed with the same logic as the team rows, so comparisons are like-for-like.
@@ -62,6 +64,8 @@ Notes:
 - **EPA / success rate allowed (defense):** the same measures, but for the plays an opponent ran against the defense. Lower is better, and rank 1 of 32 is the best defense.
 - **Percentile (position breakdown):** the share of qualified players (or teams) at the same position that this one beats; 100 = best. Players qualify at 100+ dropbacks (QB), 60+ carries (RB), 30+ targets (WR) or 20+ targets (TE).
 - **Defensive position groups:** DL = interior linemen (DT/NT); EDGE = defensive ends plus outside linebackers who pressure the QB more often than they're targeted in coverage; LB = inside and coverage linebackers; CB; S. Defenders qualify at 250+ snaps. Pass-rush and coverage numbers are charted by Pro Football Reference, so they involve some judgment.
+- **Offensive line:** no public data grades individual blocking, so the line is rated as a unit on results it drives but doesn't fully control (a QB who holds the ball draws pressure; an RB's vision affects yards before contact). Individual linemen show only snaps and penalties.
+- **Yards before contact:** how far the ball carrier got before a defender first touched him, a common measure of run blocking.
 - **Passer rating allowed:** the NFL passer rating formula applied to the throws where a defender was the target, computed from season totals.
 - **CPOE (completion % over expected):** how much more often a QB completes passes than expected given how hard each throw was.
 - **aDOT (average depth of target):** how far past the line of scrimmage passes travel. It describes a style (short vs. deep), not quality.
